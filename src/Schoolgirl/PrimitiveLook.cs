@@ -8,16 +8,28 @@ namespace Schoolgirl;
 /// <summary>
 /// '원시인 룩' 과제의 시간을 재고 체크리스트를 만든다. 정해진 차림으로 보낸 틱을 숨은 수치에 쌓고, 차림이 어긋난 틱에는 0으로 되돌린다.
 /// 수치는 원작 수치와 함께 저장되므로 불러온 뒤에도 이어진다.
-/// 윗옷(직접 만든 셔츠)은 반드시 입어야 하고, 티셔츠는 인정하지 않는다. 속옷은 입어도 된다.
+/// 윗옷(직접 만든 셔츠)은 반드시 입어야 하고, 티셔츠는 인정하지 않는다.
+/// <see cref="Tolerated"/>에 있는 것은 걸쳐도 된다. 체크리스트에는 속옷 말고는 알리지 않는다.
 /// </summary>
 internal static class PrimitiveLook
 {
     public const float Ticks = 96f;     // 24시간
 
     private const string Shirt = "ShirtCloth";
-    private static readonly string[] Required = { "HatWoven", Shirt, "LeafSKirt", "CoconutSandals" };
+    private static readonly string[] Required = { Shirt, "LeafSKirt", "CoconutSandals" };
     private static readonly string[] Necklaces = { "FlowerNecklace", "SeashellNecklace", "PearlNecklace" };
-    private const string Underwear = "Underwear";
+    private static readonly string[] Headwear = { "HatWoven", "ChinaRoseFlowers" };
+
+    // 원시인이 지닐 법한 것. 여기에 없으면 모두 어긋난 차림이다.
+    // 구리 창은 석기 시대 끝 무렵에도 쓰던 재료라 넣었고, 고철 창은 현대의 잔해로 만들므로 뺐다. 가방, 화살통, 합성궁, 섬유 옷도 일부러 뺀 것이다.
+    private static readonly string[] Tolerated =
+    {
+        "Underwear",
+        "SpearFlint", "SpearFlintInvincible", "SpearFlintOPOP", "SpearFlintUseless", "SpearObsidian", "SpearCopper", "HarpoonBone",
+        "BowRustic", "Shield", "Waterskin",
+        "LeatherVest", "LeatherBracers", "LeatherGloves", "LeatherHelmet", "LeatherPants", "LeatherStealthyPants", "LeatherShoes", "LeatherJacketDisabled",
+        "SeagullCharm", "SharkHeadpiece", "LizardDrum",
+    };
 
     public static GameStat Time;
     public static Objective Goal;
@@ -30,7 +42,7 @@ internal static class PrimitiveLook
 
     private static List<CardData> Extras(List<CardData> worn)
     {
-        var extras = worn.Where(c => !Required.Contains(c.name) && !Necklaces.Contains(c.name) && c.name != Underwear).ToList();
+        var extras = worn.Where(c => !Required.Contains(c.name) && !Headwear.Contains(c.name) && !Necklaces.Contains(c.name) && !Tolerated.Contains(c.name)).ToList();
         extras.AddRange(worn.Where(c => Necklaces.Contains(c.name)).Skip(1));       // 목걸이는 하나만
         return extras;
     }
@@ -38,7 +50,8 @@ internal static class PrimitiveLook
     private static bool IsWorn()
     {
         var worn = Worn();
-        return Extras(worn).Count == 0 && Required.All(n => worn.Any(c => c.name == n)) && worn.Any(c => Necklaces.Contains(c.name));
+        return Extras(worn).Count == 0 && Required.All(n => worn.Any(c => c.name == n))
+            && worn.Any(c => Headwear.Contains(c.name)) && worn.Any(c => Necklaces.Contains(c.name));
     }
 
     /// <summary>지금 입은 것을 기준으로 한 체크리스트. 과제를 끝낸 뒤에는 모두 채운 것으로 표시한다.</summary>
@@ -47,8 +60,9 @@ internal static class PrimitiveLook
         var done = Goal.Complete;
         var worn = Worn();
         var extras = Extras(worn);
-        var lines = Required.Select(n => Line(done || worn.Any(c => c.name == n),
-            n == Shirt ? GameData.Text("Primitive_Shirt") : GameData.CardNamed(n).CardName)).ToList();
+        var lines = new List<string> { Line(done || worn.Any(c => Headwear.Contains(c.name)), GameData.Text("Primitive_Headwear")) };
+        lines.AddRange(Required.Select(n => Line(done || worn.Any(c => c.name == n),
+            n == Shirt ? GameData.Text("Primitive_Shirt") : GameData.CardNamed(n).CardName)));
         lines.Add(Line(done || worn.Any(c => Necklaces.Contains(c.name)), GameData.Text("Primitive_Necklace")));
         string nothingElse = GameData.Text("Primitive_NothingElse");
         if (!done && extras.Count > 0) nothingElse += $" ({string.Join(", ", extras.Select(c => ((string)c.CardName).Trim()).Distinct())})";
