@@ -253,6 +253,33 @@ public class SmokeTest : BaseUnityPlugin
         Check(Time("SchoolgirlPrimitiveTime") == 0, "socks reset the count");
         GM.StartCoroutine((IEnumerator)AccessTools.Method(typeof(GameManager), "RemoveCard").Invoke(GM, RemoveArgs(Find("Socks"))));
         yield return new WaitForSecondsRealtime(1.5f);
+
+        // 조용히 허용하는 것은 걸쳐도 계속 세고, 허용하지 않는 것은 하나만 걸쳐도 처음으로 돌아간다.
+        foreach (var name in new[] { "SeagullCharm", "SpearFlint", "SpearCopper", "Waterskin", "BowRustic", "Shield", "LeatherVest", "LeatherBracers", "LeatherGloves", "SharkHeadpiece" }) yield return Equip(name);
+        yield return Wait(3);
+        Check(Time("SchoolgirlPrimitiveTime") == 3, "tolerated items keep counting, got " + Time("SchoolgirlPrimitiveTime"));
+        yield return Pages("tolerated", "journalSchoolgirl5_Primitive");
+        yield return Unequip("HatWoven");
+        yield return Wait(1);
+        Check(Time("SchoolgirlPrimitiveTime") == 0, "a bare head resets the count");
+        yield return Equip("ChinaRoseFlowers");
+        yield return Wait(2);
+        Check(Time("SchoolgirlPrimitiveTime") == 2, "a flower counts as headwear, got " + Time("SchoolgirlPrimitiveTime"));
+        yield return Pages("flower", "journalSchoolgirl5_Primitive");
+        yield return Unequip("BowRustic");
+        foreach (var name in new[] { "Satchel", "SpearScrap", "BackpackBasket", "BowComposite", "BeltBag", "Quiver", "StrawCape", "BeeSuit", "FiberArmor" })
+        {
+            yield return Equip(name);
+            yield return Wait(1);
+            Check(Time("SchoolgirlPrimitiveTime") == 0, name + " resets the count");
+            yield return Unequip(name);
+            yield return Wait(1);
+            Check(Time("SchoolgirlPrimitiveTime") == 1, "counts again without " + name + ", got " + Time("SchoolgirlPrimitiveTime"));
+        }
+        // 꽃은 시들 수 있으므로 모자로 바꾸고 0부터 다시 센다.
+        yield return Unequip("ChinaRoseFlowers");
+        yield return Wait(1);
+        yield return Equip("HatWoven");
         yield return Wait(95);
         Expect("ObjS6_Primitive", false);
         yield return Pages("primitive95", "journalSchoolgirl5_Primitive");
@@ -389,6 +416,13 @@ public class SmokeTest : BaseUnityPlugin
         if (Has(name) && !MBSingleton<GraphicsManager>.Instance.GetEquippedCards(false).Any(c => c.CardModel.name == name))
             Logger.LogInfo($"SMOKE {name} went to {Find(name).CurrentSlotInfo?.SlotType}, slots: {Slots()}");
         Check(MBSingleton<GraphicsManager>.Instance.GetEquippedCards(false).Any(c => c.CardModel.name == name), "equipped " + name);
+    }
+
+    private IEnumerator Unequip(string name)
+    {
+        var card = MBSingleton<GraphicsManager>.Instance.GetEquippedCards(false).First(c => c.CardModel.name == name);
+        GM.StartCoroutine((IEnumerator)AccessTools.Method(typeof(GameManager), "RemoveCard").Invoke(GM, RemoveArgs(card)));
+        yield return new WaitForSecondsRealtime(1.5f);
     }
 
     private static object[] RemoveArgs(InGameCardBase card)
