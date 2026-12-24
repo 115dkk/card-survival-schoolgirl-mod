@@ -48,13 +48,13 @@ public class SmokeTest : BaseUnityPlugin
     {
         var stack = new System.Collections.Generic.Stack<IEnumerator>();
         stack.Push(body);
-        var start = Time.realtimeSinceStartup;
+        var start = UnityEngine.Time.realtimeSinceStartup;
         while (stack.Count > 0)
         {
             object current = null;
             try
             {
-                if (Time.realtimeSinceStartup - start > 240) throw new TimeoutException("smoke test took too long");
+                if (UnityEngine.Time.realtimeSinceStartup - start > 800) throw new TimeoutException("smoke test took too long");
                 if (!stack.Peek().MoveNext()) { stack.Pop(); continue; }
                 current = stack.Peek().Current;
             }
@@ -147,6 +147,7 @@ public class SmokeTest : BaseUnityPlugin
         yield return new WaitForSecondsRealtime(2f);
         Dump("after cola");
         Check(!bottle.ContainedLiquid, "bottle is empty after drinking");
+        yield return Journal();
 
         Check(GameLoad.Instance.SaveGame(0, false), "saves");
         yield return new WaitForSecondsRealtime(1f);
@@ -156,8 +157,254 @@ public class SmokeTest : BaseUnityPlugin
         yield return new WaitForSecondsRealtime(2f);
         Dump("loaded");
         Check(GameManager.CurrentPlayerCharacter == girl, "character survives a reload");
-        Check(Has("SchoolUniformTop") && Has("ColaBottle") && Has("Tumbler") && Has("MacaqueDenEntrance"), "cards survive a reload");
+        Check(objectives.All(o => o.Complete), "journal survives a reload, missing: " + Missing());
+        Check(Has("LeafSKirt") && Has("ShirtCloth") && GM.CurrentEnvironment.name == "Env_MacaqueDen", "cards survive a reload");
         yield return Shot("loaded");
+    }
+
+    private Objective[] objectives;
+    private bool allowRaids = true;
+    private readonly System.Collections.Generic.List<string> events = new System.Collections.Generic.List<string>();
+
+    private string Missing() => string.Join(", ", objectives.Where(o => !o.Complete).Select(o => o.name));
+
+    private bool Done(string name) => objectives.First(o => o.name == name).Complete;
+
+    private void Expect(string name, bool done = true) => Check(Done(name) == done, $"{name} {(done ? "is complete" : "is still open")}");
+
+    private IEnumerator Journal()
+    {
+        objectives = GM.AllObjectives.Where(o => o.name.StartsWith("ObjS")).ToArray();
+        Check(objectives.Length == 19, "19 journal objectives, got " + objectives.Length);
+        Check(objectives.All(o => o.IsAlive()), "every objective is in the journal");
+        Expect("ObjS1_DrinkCola");
+        Check(objectives.Count(o => o.Complete) == 1, "nothing else is complete yet");
+        yield return Pages("before");
+
+        // 시작하고 12시간 동안은 원숭이가 습격하지 않고, 물통도 그대로 있어야 한다.
+        yield return Wait(48);
+        Logger.LogInfo("SMOKE events in the first 12 hours: " + (events.Count == 0 ? "none" : string.Join(", ", events)));
+        Check(!events.Any(e => e.Contains("Macaque")), "no macaque raid in the first 12 hours");
+        Check(Has("SchoolBackpack") && Has("ColaBottle") && Has("Tumbler") && Has("ParachuteDeployed"), "bag, bottles and parachute are still here");
+
+        allowRaids = false;     // 여기부터는 과제만 확인한다. 습격은 무작위라 시험을 멈추게 한다
+
+        // 살아남기와 하우징
+        foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "StoveExtinguished", "LoomEmpty", "ChairPlaced" })
+            yield return Give(card);
+        yield return Wait(1);
+        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_Reservoir", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
+        Expect("ObjS5_Furniture", false);
+        yield return Give("Table");
+        yield return Wait(1);
+        Expect("ObjS5_Furniture");
+        yield return Give("Hammock");
+        yield return Wait(1);
+        Expect("ObjS5_Bed", false);      // 나뭇잎 침대와 해먹만으로는 안 된다
+        yield return Give("BedRustic");
+        yield return Wait(1);
+        Expect("ObjS5_Bed");
+
+        // 교복은 상의를 찢고 치마는 해지게 둔다.
+        var top = Find("SchoolUniformTop");
+        yield return GameManager.PerformActionAsEnumerator(top.CardModel.DismantleActions[0], top, false);
+        yield return Wait(1);
+        Expect("ObjS6_Uniform", false);
+        // 실제 플레이처럼 내구도를 조금 남기고 시간을 보내 해지게 한다. '해졌다' 창은 Confirm이 닫는다.
+        var skirt = Find("SchoolUniformSkirt");
+        skirt.CurrentUsageDurability = 1f;
+        GM.StartCoroutine(Confirm());
+        yield return Wait(3);
+        yield return new WaitForSecondsRealtime(2f);
+        Check(!Has("SchoolUniformTop") && !Has("SchoolUniformSkirt"), "uniform is gone");
+        Expect("ObjS6_Uniform");
+
+        SetStat("Satiation", 125f);
+        yield return Wait(1, false);
+        Expect("ObjS6_Binge", false);
+        SetStat("Satiation", 150f);
+        yield return Wait(1, false);
+        Expect("ObjS6_Binge");
+        SetStat("Alcohol", 5f);
+        yield return Wait(1);
+        Expect("ObjS6_Alcohol");
+
+        // 원시인 룩. 정해진 것만 입어야 하고, 어긋나면 처음부터 다시 센다.
+        foreach (var name in new[] { "SchoolBackpack", "GymJacket", "GymPants", "T-Shirt", "Socks", "Sneakers" })
+        {
+            var card = Find(name);
+            GM.StartCoroutine((IEnumerator)AccessTools.Method(typeof(GameManager), "RemoveCard").Invoke(GM, RemoveArgs(card)));
+            yield return new WaitForSecondsRealtime(1.5f);
+        }
+        foreach (var name in new[] { "CoconutSandals", "LeafSKirt", "HatWoven", "SeashellNecklace" }) yield return Equip(name);
+        yield return Wait(2);
+        Check(Time("SchoolgirlPrimitiveTime") == 0, "does not count without a top");
+        yield return Equip("T-Shirt");
+        yield return Wait(1);
+        Check(Time("SchoolgirlPrimitiveTime") == 0, "a T-shirt does not count");
+        yield return Pages("tshirt", "journalSchoolgirl5_Primitive");
+        GM.StartCoroutine((IEnumerator)AccessTools.Method(typeof(GameManager), "RemoveCard").Invoke(GM, RemoveArgs(Find("T-Shirt"))));
+        yield return new WaitForSecondsRealtime(1.5f);
+        yield return Equip("ShirtCloth");
+        yield return Wait(10);
+        Check(Time("SchoolgirlPrimitiveTime") == 10, "counts 10 ticks, got " + Time("SchoolgirlPrimitiveTime"));
+        yield return Equip("Socks");
+        yield return Wait(1);
+        Check(Time("SchoolgirlPrimitiveTime") == 0, "socks reset the count");
+        GM.StartCoroutine((IEnumerator)AccessTools.Method(typeof(GameManager), "RemoveCard").Invoke(GM, RemoveArgs(Find("Socks"))));
+        yield return new WaitForSecondsRealtime(1.5f);
+        yield return Wait(95);
+        Expect("ObjS6_Primitive", false);
+        yield return Pages("primitive95", "journalSchoolgirl5_Primitive");
+        yield return Pages("primitive95", "journalSchoolgirl4_Deviation");
+        yield return Wait(1);
+        Expect("ObjS6_Primitive");
+        Expect("ObjS6_Deviation".Replace("S6", "S4"));
+
+        // 동굴에 들어가 문을 단다.
+        Expect("ObjS4_Den", false);
+        var raft = Card("Bp_Raft");
+        Check(GM.BlueprintModelStates[raft] == BlueprintModelState.Locked, "raft is locked, " + GM.BlueprintModelStates[raft]);
+        yield return GameManager.PerformActionAsEnumerator(Card("MacaqueDenEntranceClear").DismantleActions[0], Find("MacaqueDenEntrance"), false);
+        yield return new WaitForSecondsRealtime(1f);
+        Check(GM.CurrentEnvironment.name == "Env_MacaqueDen", "entered the den");
+        yield return Wait(1);
+        Expect("ObjS4_Den");
+        Expect("ObjS7_Liberation", false);
+        yield return Give("Imp_Door", true);
+        yield return Wait(2);
+        Expect("ObjS5_Door");
+        Expect("ObjS4_Housing");
+        yield return Wait(2);
+        Expect("ObjS7_Liberation");
+        Check(GM.BlueprintModelStates[raft] is BlueprintModelState.Purchasable or BlueprintModelState.Available, "raft is unlocked, " + GM.BlueprintModelStates[raft]);
+        Logger.LogInfo("SMOKE determination " + Time("Determination"));
+        yield return Pages("after");
+    }
+
+    private IEnumerator Pages(string when, string only = null)
+    {
+        while (GM.CurrentEventCard) yield return Click();
+        GM.OpenJournal();
+        yield return null;
+        var journal = Get<ContentDisplayer>(GM, "Journal");
+        foreach (var page in journal.AllPages.Where(p => only == null || p.name == only).ToArray())
+        {
+            journal.OpenPage(page);
+            yield return Shot($"{when}_{page.name}");
+        }
+        GM.CloseJournal();
+        yield return new WaitForSecondsRealtime(.5f);
+    }
+
+    private IEnumerator Wait(int ticks, bool feed = true)
+    {
+        for (var i = 0; i < ticks; i++)
+        {
+            foreach (var (name, value) in new[] { ("Hydration", 200f), ("Stamina", 32f), ("Stress", 0f), ("Nausea", 0f), ("Wakefulness", 90f), ("Health", 1000f) }) SetStat(name, value);
+            if (feed) SetStat("Satiation", 90f);
+            if (!allowRaids)
+                foreach (var stat in GM.AllStats.Where(x => x.StatModel.name.EndsWith("RaidCounter"))) stat.CurrentBaseValue = 0f;
+            var ticking = true;
+            GM.StartCoroutine(Tick(() => ticking = false));
+            for (var waited = 0f; ticking; waited += UnityEngine.Time.unscaledDeltaTime)
+            {
+                yield return null;
+                if (waited < 15f) continue;
+                Logger.LogWarning("SMOKE stuck: " + Blockers());
+                waited = 0f;
+                var popup = MBSingleton<GraphicsManager>.Instance.ActionHighlightPopup.gameObject;
+                if (popup.activeSelf) popup.SetActive(false);
+                if (GM.CurrentEventCard) { events.Add(GM.CurrentEventCard.CardModel.name); yield return Click(); }
+            }
+            while (GM.CurrentEventCard)
+            {
+                events.Add(GM.CurrentEventCard.CardModel.name);
+                yield return Click();
+            }
+        }
+        yield return new WaitForSecondsRealtime(.5f);
+    }
+
+    private static string Slots()
+    {
+        var window = MBSingleton<GraphicsManager>.Instance.CharacterWindow;
+        return string.Join(", ", window.EquippedTags.Where(t => t.Value > 0).Select(t => $"{t.Key.name}={t.Value}")) + " | "
+            + string.Join(", ", window.EquipmentSlotsLine.Slots.Where(x => x.AssignedCard).Select(x => x.AssignedCard.CardModel ? x.AssignedCard.CardModel.name : "?"));
+    }
+
+    private static IEnumerator Confirm()
+    {
+        for (var i = 0; i < 40; i++)
+        {
+            yield return new WaitForSecondsRealtime(.5f);
+            var popup = MBSingleton<GraphicsManager>.Instance.ActionHighlightPopup.gameObject;
+            if (popup.activeSelf) popup.SetActive(false);
+        }
+    }
+
+    private static IEnumerator Tick(Action done)
+    {
+        yield return (IEnumerator)AccessTools.Method(typeof(GameManager), "SpendDaytimePoints")
+            .Invoke(GM, new object[] { 1, true, false, true, null, FadeToBlackTypes.None, "", false, false, null, null, null });
+        done();
+    }
+
+    /// <summary>시간이 흐르지 않을 때 무엇이 막고 있는지 남긴다.</summary>
+    private static string Blockers()
+    {
+        var g = MBSingleton<GraphicsManager>.Instance;
+        return $"event {(GM.CurrentEventCard ? GM.CurrentEventCard.CardModel.name : "-")}, queued {string.Join("+", GM.QueuedCardActions.Select(q => $"{q.OnCard?.CardModel?.name}:{(string)q.Action.ActionName}"))}, "
+            + $"highlight {g.ActionHighlightPopup.gameObject.activeSelf}, encounter {g.EncounterPopupWindow.gameObject.activeSelf}, over {GameOverMenu.IsGameOver}/{EndgameMenu.IsGameOver}";
+    }
+
+    private IEnumerator Click()
+    {
+        yield return new WaitForSecondsRealtime(.5f);
+        var popup = FindObjectsOfType<InspectionPopup>().FirstOrDefault(p => p.CurrentCard && p.CurrentCard == GM.CurrentEventCard);
+        if (popup) popup.OnButtonClicked(0, false);
+        yield return new WaitForSecondsRealtime(.5f);
+    }
+
+    private static CardData Card(string name) => GameLoad.Instance.DataBase.AllData.OfType<CardData>().First(c => c.name == name);
+
+    private static InGameCardBase Find(string name) => GM.AllCards.First(c => c && c.CardModel && c.CardModel.name == name);
+
+    private IEnumerator Give(string name, bool complete = false)
+    {
+        GameManager.GiveCard(Card(name), complete);
+        yield return new WaitForSecondsRealtime(.4f);
+        Check(Has(name), "gave " + name);
+    }
+
+    private IEnumerator Equip(string name)
+    {
+        var add = AccessTools.GetDeclaredMethods(typeof(GameManager)).First(m => m.Name == "AddCard" && m.GetParameters().Length > 15);
+        var args = add.GetParameters().Select(p => p.HasDefaultValue ? p.DefaultValue : p.ParameterType.IsValueType ? Activator.CreateInstance(p.ParameterType) : null).ToArray();
+        args[0] = Card(name);
+        args[1] = new SlotInfo(SlotsTypes.Equipment, -2);
+        args[4] = true;
+        GM.StartCoroutine((IEnumerator)add.Invoke(GM, args));
+        yield return new WaitForSecondsRealtime(1.5f);
+        if (Has(name) && !MBSingleton<GraphicsManager>.Instance.GetEquippedCards(false).Any(c => c.CardModel.name == name))
+            Logger.LogInfo($"SMOKE {name} went to {Find(name).CurrentSlotInfo?.SlotType}, slots: {Slots()}");
+        Check(MBSingleton<GraphicsManager>.Instance.GetEquippedCards(false).Any(c => c.CardModel.name == name), "equipped " + name);
+    }
+
+    private static object[] RemoveArgs(InGameCardBase card)
+    {
+        var args = AccessTools.Method(typeof(GameManager), "RemoveCard").GetParameters()
+            .Select(p => p.HasDefaultValue ? p.DefaultValue : p.ParameterType.IsValueType ? Activator.CreateInstance(p.ParameterType) : null).ToArray();
+        args[0] = card;
+        return args;
+    }
+
+    private static float Time(string stat) => GM.AllStats.First(s => s.StatModel.name == stat).SimpleCurrentValue;
+
+    private static void SetStat(string name, float value)
+    {
+        var stat = GM.AllStats.FirstOrDefault(s => s.StatModel.name == name);
+        if (stat) stat.CurrentBaseValue = value;
     }
 
     private static IEnumerator WaitForGame()

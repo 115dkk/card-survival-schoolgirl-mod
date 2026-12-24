@@ -30,3 +30,53 @@ Tumbler_CardName,Tumbler
 Tumbler_CardDescription,The tumbler I took to school every day. The lid keeps the water in.
 LQ_Cola_CardName,Cola
 LQ_Cola_CardDescription,It is lukewarm, but cola is cola. Probably the only one on this island.
+journalSchoolgirl1_PageTitle,Get a Grip
+ObjS1_DrinkCola_ObjectiveDescription,Drink the Coca-Cola
+ObjS1_DrinkCola_Content,Oh, whatever. My brain needs sugar to work.
+ObjS1_LeafBed_ObjectiveDescription,Make a leaf bed
+ObjS1_LeafBed_Content,Looks like I will be sleeping here. I think I saw a spider earlier.
+ObjS1_Spear_ObjectiveDescription,Make a spear
+ObjS1_Spear_Content,I keep feeling those nasty eyes on me. It is no gun, but it will have to do...
+journalSchoolgirl2_PageTitle,Hold On
+ObjS2_KillMacaque_ObjectiveDescription,Kill a macaque
+ObjS2_KillMacaque_Content,I killed my stalker! It still feels gross, though.
+ObjS2_Hut_ObjectiveDescription,Build a hut
+ObjS2_Hut_Content,I miss living under a roof.
+ObjS2_Reservoir_ObjectiveDescription,Build a water reservoir
+ObjS2_Reservoir_Content,If there is a rainy season, there must be a dry one too, right?
+journalSchoolgirl3_Liberation_PageTitle,A Schoolgirl Set Free
+journalSchoolgirl3_Liberation_Content,No school, no cram school, no nagging. If I am stuck here, I will do whatever I want.
+ObjS4_Den_ObjectiveDescription,See the end of the macaque den
+ObjS4_Den_Content,That feels better. Those creeps had it coming.
+ObjS4_Housing_ObjectiveDescription,Home decorating
+ObjS4_Housing_Content,Did I wander into the wrong genre?
+ObjS4_Deviation_ObjectiveDescription,Acting out
+ObjS4_Deviation_Content,I could never do this back home, but blame whoever stranded me here.
+journalSchoolgirl4_Housing_PageTitle,Home Decorating
+ObjS5_Stove_ObjectiveDescription,Stove
+ObjS5_Stove_Content,I am not asking for a school lunch. One warm meal will do.
+ObjS5_Loom_ObjectiveDescription,Loom
+ObjS5_Loom_Content,There is no sewing machine, so this will have to do. No cloth, no clothes.
+ObjS5_Furniture_ObjectiveDescription,Chair and table
+ObjS5_Furniture_Content,Eating on the floor gets old fast.
+ObjS5_Bed_ObjectiveDescription,Bed
+ObjS5_Bed_Content,No more leaf piles or hammocks. I need a proper bed that my back can live with.
+ObjS5_Door_ObjectiveDescription,Door
+ObjS5_Door_Content,Monkeys who cannot knock are not welcome.
+journalSchoolgirl4_Deviation_PageTitle,Acting Out
+ObjS6_Alcohol_ObjectiveDescription,Drink alcohol
+ObjS6_Alcohol_Content,What do grown-ups even like about this?
+ObjS6_Uniform_ObjectiveDescription,Get rid of the uniform
+ObjS6_Uniform_Content,Nobody is checking the dress code. Rip it up for cloth or wear it out, both the top and the skirt.
+ObjS6_Binge_ObjectiveDescription,Overeat
+ObjS6_Binge_Content,No lunch line and nobody to judge me. Time to eat until I burst.
+ObjS6_Primitive_ObjectiveDescription,Go full caveman
+ObjS6_Primitive_Short,Spend a day dressed\nlike a caveman.
+ObjS6_Primitive_Content,Dress more or less like a caveman and spend a day that way.
+ObjS7_Liberation_ObjectiveDescription,A Schoolgirl Set Free
+journalSchoolgirl5_FacingDestiny_Content,Finish everything in <b>A Schoolgirl Set Free</b> to choose where to go from here.
+journalSchoolgirl5_Primitive_PageTitle,Caveman Look
+journalSchoolgirl5_Primitive_Link,Checklist
+Primitive_Shirt,A shirt I made myself (no T-shirts)
+Primitive_Necklace,One flower, seashell or pearl necklace
+Primitive_NothingElse,Nothing else, not even a bag. Underwear is fine

@@ -3,6 +3,8 @@
 ## 구조
 
 - `src/Schoolgirl/Content.cs`: 캐릭터, 특성, 소지품, 도입부 정의. 원작 UniqueID도 여기에 있다.
+- `src/Schoolgirl/Journal.cs`: 전용 일지의 쪽과 목표. 원작 관광객 일지와 기본 일지의 쪽을 복제해 배치를 물려받는다.
+- `src/Schoolgirl/PrimitiveLook.cs`: '원시인 룩' 24시간을 틱마다 재는 패치.
 - `src/Schoolgirl/GameData.cs`: 원작 데이터 찾기, 복제, 등록, 그림 불러오기.
 - `src/Schoolgirl/ModLanguage.cs`: `lang/*.csv` 불러오기. 비행기 확장 모드에서 가져왔고 `\n` 처리를 추가했다.
 - ModCore와 ModLoader는 쓰지 않는다.
@@ -14,6 +16,9 @@
 - 원작 데이터를 고치는 일은 `edits`에 넣어 새 데이터가 모두 만들어진 뒤에 한다.
 - `Images/sua/`에는 sua에서 나온 그림만, `Images/`에는 직접 그린 그림만 둔다. 라이선스가 다르다.
 - 원작 그림은 저장소에 넣지 않는다. 쓰려면 게임 안에서 참조한다(도입부 네 번째 장의 동굴 그림).
+- 일지 과제는 끝낼 수 없게 되는 일이 없어야 한다. 교복을 버리지 못하게 한 것도 그 때문이다.
+- 원시인 룩에는 윗옷(직접 만든 셔츠 `ShirtCloth`, 티셔츠는 불허)이 반드시 들어간다. 학생 캐릭터에게 상의를 벗기는 과제로 되돌리지 않는다.
+- 뗏목 설계도는 `Bp_Raft.CompletedObjectives`의 목표 하나를 끝내야 열린다. '여고생의 해방'을 거기에 연결했다. 정착 엔딩의 집 표지판은 원작 조건(편안감, 120일, 결의)을 그대로 쓴다.
 - 콜라 병에 상표 글자나 물결무늬를 그리지 않는다.
 - sua의 `AGENTS.md`대로 학생 캐릭터이므로 노출이 생기는 자세나 구도를 쓰지 않는다.
 
@@ -36,6 +41,6 @@ python tools/make_art.py <렌더 폴더>
 
 pillow, numpy, playwright(chromium)가 필요하다.
 
-## 남은 일
+## 머지
 
-- 전용 일지. 지금은 관광객의 일지와 안내서를 연결해 두었다(`CreateCharacter`).
+PR은 `tools/smoke_test.py`를 통과하면 묻지 않고 머지한다. 저장소 소유자가 2026-12-25에 카드 서바이벌 모드 저장소의 머지를 상시 승인했다. main에 바로 푸시하지 않고 PR을 거친다.

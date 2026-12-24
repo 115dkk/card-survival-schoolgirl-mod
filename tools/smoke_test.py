@@ -53,7 +53,7 @@ def main():
     exe = copy / "Card Survival - Tropical Island.exe"
     game = subprocess.Popen([str(exe), "-screen-fullscreen", "0", "-screen-width", "1600", "-screen-height", "900"], cwd=copy)
     try:
-        game.wait(300)
+        game.wait(900)
     except subprocess.TimeoutExpired:
         game.kill()
         print("SMOKE FAIL: 제한 시간 안에 끝나지 않았습니다.")

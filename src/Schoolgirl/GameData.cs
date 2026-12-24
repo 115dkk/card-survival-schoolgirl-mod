@@ -17,6 +17,10 @@ internal static class GameData
 
     public static CardData Card(string id) => Find<CardData>(id);
 
+    /// <summary>이름으로 카드를 찾는다. 원작 카드 이름은 게임 안에서 겹치지 않는다.</summary>
+    public static CardData CardNamed(string name) =>
+        GameLoad.Instance.DataBase.AllData.OfType<CardData>().FirstOrDefault(c => c.name == name) ?? throw new InvalidOperationException("Card not found: " + name);
+
     /// <summary>
     /// 빈 객체를 만들면 게임이 비어 있지 않다고 가정하는 배열이 null이 된다. 그래서 같은 종류의 원작 데이터를 복제한다.
     /// id는 저장 파일에 남으므로 한번 배포한 뒤에는 바꾸면 안 된다.
