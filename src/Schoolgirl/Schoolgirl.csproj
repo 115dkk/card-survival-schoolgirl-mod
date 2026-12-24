@@ -28,9 +28,9 @@
   <!-- dotnet build -c Release -p:Deploy=true 로 빌드하면 게임 폴더에 바로 설치한다. -->
   <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
     <ItemGroup>
-      <Deployed Include="$(OutputPath)Schoolgirl.dll;$(OutputPath)LICENSE*;$(OutputPath)Images\**\*;$(OutputPath)lang\*.csv" />
+      <Deployed Include="$(OutputPath)**\*" />
     </ItemGroup>
-    <Copy SourceFiles="@(Deployed)" DestinationFiles="@(Deployed->'$(GamePath)\BepInEx\plugins\Schoolgirl\$([MSBuild]::MakeRelative($(MSBuildProjectDirectory)\$(OutputPath), %(FullPath)))')" />
+    <Copy SourceFiles="@(Deployed)" DestinationFolder="$(GamePath)\BepInEx\plugins\Schoolgirl\%(RecursiveDir)" />
   </Target>
 
 </Project>
