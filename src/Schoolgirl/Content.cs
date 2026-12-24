@@ -12,7 +12,7 @@ internal static class Content
 {
     // 원작 데이터
     private const string Gamemode = "e8d7860778c38b941b614506ea2e9fd7";
-    private const string Tourist = "78bf0df61ac1f2d4c91f72110e180ade";
+    internal const string Tourist = "78bf0df61ac1f2d4c91f72110e180ade";
     private const string PerkTourist = "8b9b63790e504f945b70dc92eb3ff945";
     private const string PerkJungleHighlands = "6f30f13ac569b454985607d5264b95f6";
     private const string PerkMacaqueCurse = "5c9da1d564459a64f8f8d3e8c0c4d7c3";
@@ -30,6 +30,7 @@ internal static class Content
     private const string Sneakers = "1598b94c9cfa16148902fed6c462a248";
     private const string PlasticBottleFull = "2e48255bf8840f3488c01cd7ca80ba4d";
     private const string CoconutWater = "8181b39749c241a45b2197486eab3447";
+    private const string HolidaySatisfaction = "bfe73a5b1f2bef044ada65af8132e8a8";
     private const string SugarWater = "d20c330654cc0ae459cad0da4003fd23";
 
     // 저장 파일에 남는 값이므로 바꾸면 안 된다.
@@ -41,6 +42,9 @@ internal static class Content
     private const string GymPantsId = "e39d7182bc4f4065912fa8c6057e1db3";
     private const string BackpackId = "50c8f2ae637d49b1a71e94d3b80f26c7";
     private const string ColaBottleId = "b7146e9fd0a2473c85e6c13f9a2d7048";
+    private const string TopGoneId = "3be0f7a4d2c84d1e9f56a08b7c12e401";
+    private const string SkirtGoneId = "3be0f7a4d2c84d1e9f56a08b7c12e402";
+    private const string PrimitiveTimeId = "3be0f7a4d2c84d1e9f56a08b7c12e403";
     private const string ColaId = "2e85d0c4f79b4136ad5207e8b16c93fa";
     private const string TumblerId = "f0a93b576c1e4de8b2747d9135e6c80b";
     private static readonly string[] IntroIds =
@@ -50,6 +54,7 @@ internal static class Content
     };
 
     private static Sprite cardImage;
+    private static ContentDisplayer journal;
 
     // 원작 데이터를 고치는 일은 여기에 모아 두었다가 새 데이터가 모두 만들어진 뒤에 한다.
     private static readonly List<Action> edits = new List<Action>();
@@ -80,12 +85,12 @@ internal static class Content
 
     private static PlayerCharacter CreateCharacter(CharacterPerk perk, CardData intro)
     {
-        // 일지와 안내서는 전용 일지가 생길 때까지 관광객의 것을 쓴다.
         var model = Find<PlayerCharacter>(Tourist);
         var c = Clone(model, CharacterId, "Schoolgirl");
         c.CharacterName = Text("Schoolgirl_CharacterName", "Schoolgirl");
         c.CharacterDescription = Text("Schoolgirl_CharacterDescription");
         c.CharacterPortrait = LoadSprite("sua/Schoolgirl", model.CharacterPortrait);
+        c.Journal = journal;
         c.SunsCost = 0;
         c.MoonsCost = 0;
         c.Environment = Card(EnvJungleHighlands);
@@ -104,8 +109,12 @@ internal static class Content
         var top = Clothing(TShirt, TopId, "SchoolUniformTop", "sua/", 200f,
             Value("TemperaturePerceived", 2f), Value("SunProtection", 1f), Value("BugProtection", 1f), Value("Armor", 10f),
             Rate("Structure", 0.1f), Rate("Morale", -0.2f));
+        var topGone = Counter(TopGoneId, "SchoolgirlTopGone", 1f);
         var skirt = Clothing(Shorts, SkirtId, "SchoolUniformSkirt", "sua/", 200f,
             Value("TemperaturePerceived", 0.5f), Rate("Structure", 0.1f), Rate("Morale", -0.1f));
+        var skirtGone = Counter(SkirtGoneId, "SchoolgirlSkirtGone", 1f);
+        CountWhenGone(top, topGone);
+        CountWhenGone(skirt, skirtGone);
         var jacket = Clothing(TShirt, GymJacketId, "GymJacket", "", 100f,
             Value("TemperaturePerceived", 1f), Value("SunProtection", 2f), Value("BugProtection", 2f), Value("Armor", 10f),
             Rate("Structure", 0.1f));
@@ -132,6 +141,10 @@ internal static class Content
         edits.Add(() => LetMacaquesSteal(Card(PlasticBottleFull), bottle, tumbler));
         created.AddRange(new[] { top, skirt, jacket, pants, cola, bottle, tumbler, backpack });
 
+        PrimitiveLook.Time = Counter(PrimitiveTimeId, "SchoolgirlPrimitiveTime", PrimitiveLook.Ticks);
+        created.AddRange(new[] { topGone, skirtGone, PrimitiveLook.Time });
+        journal = Journal.Create(created, edits, cola, bottle, top, skirt, topGone, skirtGone, PrimitiveLook.Time);
+
         var perk = Clone(Find<CharacterPerk>(PerkTourist), PerkId, "Pk_2_Schoolgirl");
         perk.PerkName = Text("Pk_2_Schoolgirl_PerkName", "Schoolgirl");
         perk.PerkDescription = Text("Pk_2_Schoolgirl_PerkDescription");
@@ -148,6 +161,25 @@ internal static class Content
         card.WeightReductionWhenEquipped = -weight;
         card.PassiveStatEffects = whileWorn;
         return card;
+    }
+
+    /// <summary>일지 과제에 쓰는 숨은 수치. 화면에 나오지 않는 원작 수치를 복제한다.</summary>
+    private static GameStat Counter(string id, string name, float max)
+    {
+        var stat = Clone(Find<GameStat>(HolidaySatisfaction), id, name);
+        stat.GameName = Text(name + "_GameName", name);
+        stat.BaseValue = 0f;
+        stat.MinMaxValue = new Vector2(0f, max);
+        return stat;
+    }
+
+    /// <summary>교복을 찢거나 다 입어서 해지면 수치에 남긴다. 그냥 버리면 과제를 끝낼 수 없게 되므로 버리기는 막는다.</summary>
+    private static void CountWhenGone(CardData clothing, GameStat gone)
+    {
+        clothing.CannotBeTrashed = true;
+        foreach (var action in new CardAction[] { clothing.DismantleActions[0], clothing.UsageDurability.OnZero })
+            action.StatModifications = (action.StatModifications ?? new StatModifier[0])
+                .Append(new StatModifier { Stat = gone, ValueModifier = Vector2.one }).ToArray();
     }
 
     private static CardData Bottle(string id, string name)
