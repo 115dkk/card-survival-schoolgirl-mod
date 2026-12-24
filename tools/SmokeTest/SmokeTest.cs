@@ -255,7 +255,7 @@ public class SmokeTest : BaseUnityPlugin
         yield return new WaitForSecondsRealtime(1.5f);
 
         // 조용히 허용하는 것은 걸쳐도 계속 세고, 허용하지 않는 것은 하나만 걸쳐도 처음으로 돌아간다.
-        foreach (var name in new[] { "SeagullCharm", "SpearFlint", "SpearCopper", "Waterskin", "BowRustic", "Shield", "LeatherVest", "LeatherBracers", "LeatherGloves", "SharkHeadpiece" }) yield return Equip(name);
+        foreach (var name in new[] { "SeagullCharm", "SpearFlint", "SpearCopper", "Waterskin", "Rope", "GourdBottle", "BowRustic", "Shield", "LeatherVest", "LeatherBracers", "LeatherGloves", "SharkHeadpiece" }) yield return Equip(name);
         yield return Wait(3);
         Check(Time("SchoolgirlPrimitiveTime") == 3, "tolerated items keep counting, got " + Time("SchoolgirlPrimitiveTime"));
         yield return Pages("tolerated", "journalSchoolgirl5_Primitive");
@@ -266,8 +266,8 @@ public class SmokeTest : BaseUnityPlugin
         yield return Wait(2);
         Check(Time("SchoolgirlPrimitiveTime") == 2, "a flower counts as headwear, got " + Time("SchoolgirlPrimitiveTime"));
         yield return Pages("flower", "journalSchoolgirl5_Primitive");
-        yield return Unequip("BowRustic");
-        foreach (var name in new[] { "Satchel", "SpearScrap", "BackpackBasket", "BowComposite", "BeltBag", "Quiver", "StrawCape", "BeeSuit", "FiberArmor" })
+        foreach (var name in new[] { "BowRustic", "GourdBottle", "Rope", "LeatherGloves" }) yield return Unequip(name);
+        foreach (var name in new[] { "Satchel", "SpearScrap", "BackpackBasket", "BowComposite", "BeltBag", "Quiver", "StrawCape", "BeeSuit", "FiberArmor", "HandWrappings", "FootWrappings" })
         {
             yield return Equip(name);
             yield return Wait(1);

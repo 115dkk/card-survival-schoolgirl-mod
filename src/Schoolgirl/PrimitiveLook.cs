@@ -21,12 +21,12 @@ internal static class PrimitiveLook
     private static readonly string[] Headwear = { "HatWoven", "ChinaRoseFlowers" };
 
     // 원시인이 지닐 법한 것. 여기에 없으면 모두 어긋난 차림이다.
-    // 구리 창은 석기 시대 끝 무렵에도 쓰던 재료라 넣었고, 고철 창은 현대의 잔해로 만들므로 뺐다. 가방, 화살통, 합성궁, 섬유 옷도 일부러 뺀 것이다.
+    // 구리 창은 석기 시대 끝 무렵에도 쓰던 재료라 넣었고, 고철 창은 현대의 잔해로 만들므로 뺐다. 가방, 화살통, 합성궁, 섬유 옷, 손싸개와 발싸개도 일부러 뺀 것이다.
     private static readonly string[] Tolerated =
     {
         "Underwear",
         "SpearFlint", "SpearFlintInvincible", "SpearFlintOPOP", "SpearFlintUseless", "SpearObsidian", "SpearCopper", "HarpoonBone",
-        "BowRustic", "Shield", "Waterskin",
+        "BowRustic", "Shield", "Waterskin", "GourdBottle", "Rope",
         "LeatherVest", "LeatherBracers", "LeatherGloves", "LeatherHelmet", "LeatherPants", "LeatherStealthyPants", "LeatherShoes", "LeatherJacketDisabled",
         "SeagullCharm", "SharkHeadpiece", "LizardDrum",
     };
