@@ -1,0 +1,32 @@
+Schoolgirl_CharacterName,여고생
+Schoolgirl_CharacterDescription,'배틀그라운드 현실판' 참가자를 모집한다기에 지원했을 뿐인데... 비행기에서 번지점프를 하고 보니 무인도였습니다!\n\n당신이 가진 것은 불편하기 짝이 없는 교복과 낙하산, 배낭 속의 체육복, 코카콜라 한 병, 텀블러 하나가 전부입니다. 다른 참가자는 보이지 않습니다. 그 와중에 원숭이들은 왜 이렇게 당신을 좋아하는 걸까요?\n\n다행히 운동화 한 켤레는 신고 있습니다. 양말도. 리얼 생존 서바이벌을 시작합니다!
+Pk_2_Schoolgirl_PerkName,여고생
+Pk_2_Schoolgirl_PerkDescription,교복을 입고, 체육복과 콜라와 텀블러가 든 배낭을 메고 시작합니다.
+Event_SchoolgirlIntro1_CardName,낙하산
+Event_SchoolgirlIntro1_CardDescription,낙하산에 매달린 채 눈을 떴다.\n\n분명 100명이 참가한다고 했다. 물론 내 근처에 적이 있다면 무서웠겠지만, 그래도 이렇게 적막할 리가 없는데.
+Event_SchoolgirlIntro1_ActionName,그럼 내가 1등인가?
+Event_SchoolgirlIntro2_CardName,낯선 곳
+Event_SchoolgirlIntro2_CardDescription,주변을 둘러보니 모집공고에 적힌 그 지역이 아닌 것 같다.
+Event_SchoolgirlIntro2_ActionName,여기는... 어디요?
+Event_SchoolgirlIntro3_CardName,무인도
+Event_SchoolgirlIntro3_CardDescription,'안심하세요, 무인도입니다.'
+Event_SchoolgirlIntro3_ActionName,뭐요?!
+Event_SchoolgirlIntro4_CardName,긴꼬리원숭이 동굴
+Event_SchoolgirlIntro4_CardDescription,동굴에서 기분 나쁜 시선이 느껴져...
+Event_SchoolgirlIntro4_ActionName,빨리 대비를 하지 않으면.
+SchoolUniformTop_CardName,교복 상의
+SchoolUniformTop_CardDescription,셔츠에 니트 조끼까지 겹쳐 입어 덥고, 팔을 들 때마다 걸린다. 섬에서 입으라고 만든 옷은 아니다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
+SchoolUniformSkirt_CardName,교복 치마
+SchoolUniformSkirt_CardDescription,수풀을 헤치고 다니기에는 불편하기 짝이 없다. 햇빛도 벌레도 막아주지 못한다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
+GymJacket_CardName,체육복 상의
+GymJacket_CardDescription,긴소매라 햇빛과 벌레를 잘 막아준다. 교복보다 훨씬 편하다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
+GymPants_CardName,체육복 바지
+GymPants_CardDescription,다리를 다 덮어 수풀에 긁히지 않는다. 교복 치마보다 훨씬 편하다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
+SchoolBackpack_CardName,배낭
+SchoolBackpack_CardDescription,체육 수업이 있는 날이라 다행이다. <b>장비 슬롯에 장착할 수 있다</b>
+ColaBottle_CardName,코카콜라 병
+ColaBottle_CardDescription,허리가 잘록한 플라스틱 병. 다 마시고 나면 물통으로 쓸 수 있다.
+Tumbler_CardName,텀블러
+Tumbler_CardDescription,학교에 매일 들고 다니던 텀블러. 뚜껑이 있어 물이 쏟아지지 않는다.
+LQ_Cola_CardName,콜라
+LQ_Cola_CardDescription,미지근하지만 콜라는 콜라다. 이 섬에 하나뿐일 것이다.

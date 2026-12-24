@@ -1,0 +1,9 @@
+# 디컴파일한 참조 코드 (저작권 보호)
+reference/
+
+bin/
+obj/
+dist/
+__pycache__/
+.vs/
+*.user

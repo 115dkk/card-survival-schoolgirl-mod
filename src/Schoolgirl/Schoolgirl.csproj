@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Card Survival Tropical Island</GamePath>
+    <ManagedPath>$(GamePath)\Card Survival - Tropical Island_Data\Managed</ManagedPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="BepInEx"><HintPath>$(GamePath)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GamePath)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedPath)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedPath)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ManagedPath)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Images\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="lang\*.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE*" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- dotnet build -c Release -p:Deploy=true 로 빌드하면 게임 폴더에 바로 설치한다. -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <ItemGroup>
+      <Deployed Include="$(OutputPath)Schoolgirl.dll;$(OutputPath)LICENSE*;$(OutputPath)Images\**\*;$(OutputPath)lang\*.csv" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Deployed)" DestinationFiles="@(Deployed->'$(GamePath)\BepInEx\plugins\Schoolgirl\$([MSBuild]::MakeRelative($(MSBuildProjectDirectory)\$(OutputPath), %(FullPath)))')" />
+  </Target>
+
+</Project>

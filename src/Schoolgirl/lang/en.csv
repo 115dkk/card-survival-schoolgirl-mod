@@ -1,0 +1,32 @@
+Schoolgirl_CharacterName,Schoolgirl
+Schoolgirl_CharacterDescription,All you did was sign up for a "real-life battle royale"... then you jumped out of the plane and landed on a deserted island!\n\nAll you have is a hopelessly uncomfortable school uniform and a parachute, plus the gym clothes, bottle of Coca-Cola and tumbler in your backpack. There is no sign of the other contestants. And why do the monkeys like you so much?\n\nAt least you are wearing sneakers. And socks. Let the real survival show begin!
+Pk_2_Schoolgirl_PerkName,Schoolgirl
+Pk_2_Schoolgirl_PerkDescription,Start in a school uniform, with gym clothes, a cola and a tumbler in your backpack.
+Event_SchoolgirlIntro1_CardName,Parachute
+Event_SchoolgirlIntro1_CardDescription,I opened my eyes, still hanging from my parachute.\n\nThey said there would be a hundred contestants. An enemy nearby would have been scary, sure, but it should not be this quiet.
+Event_SchoolgirlIntro1_ActionName,So... did I win?
+Event_SchoolgirlIntro2_CardName,Somewhere Else
+Event_SchoolgirlIntro2_CardDescription,I look around. This does not seem to be the place from the ad.
+Event_SchoolgirlIntro2_ActionName,Where... am I?
+Event_SchoolgirlIntro3_CardName,Deserted Island
+Event_SchoolgirlIntro3_CardDescription,'Relax. It is a deserted island.'
+Event_SchoolgirlIntro3_ActionName,Excuse me?!
+Event_SchoolgirlIntro4_CardName,Macaque Den
+Event_SchoolgirlIntro4_CardDescription,Something in that cave is watching me. I do not like it...
+Event_SchoolgirlIntro4_ActionName,I had better get ready. Fast.
+SchoolUniformTop_CardName,School Uniform Top
+SchoolUniformTop_CardDescription,A knit vest over a shirt. It is hot and it catches whenever I raise my arms. Nobody designed this for an island.\n\n<b>Must be equipped to have an effect.</b>
+SchoolUniformSkirt_CardName,School Uniform Skirt
+SchoolUniformSkirt_CardDescription,Hopeless for pushing through undergrowth. It keeps out neither sun nor bugs.\n\n<b>Must be equipped to have an effect.</b>
+GymJacket_CardName,Gym Jacket
+GymJacket_CardDescription,Long sleeves keep off the sun and the bugs. Far more comfortable than the uniform.\n\n<b>Must be equipped to have an effect.</b>
+GymPants_CardName,Gym Pants
+GymPants_CardDescription,They cover my legs, so the undergrowth does not scratch me. Far more comfortable than the skirt.\n\n<b>Must be equipped to have an effect.</b>
+SchoolBackpack_CardName,Backpack
+SchoolBackpack_CardDescription,Lucky I had gym class that day. <b>Can be equipped</b>
+ColaBottle_CardName,Coca-Cola Bottle
+ColaBottle_CardDescription,A plastic bottle with a narrow waist. Once it is empty I can keep water in it.
+Tumbler_CardName,Tumbler
+Tumbler_CardDescription,The tumbler I took to school every day. The lid keeps the water in.
+LQ_Cola_CardName,Cola
+LQ_Cola_CardDescription,It is lukewarm, but cola is cola. Probably the only one on this island.
