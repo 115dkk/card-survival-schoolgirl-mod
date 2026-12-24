@@ -41,6 +41,10 @@ python tools/make_art.py <렌더 폴더>
 
 pillow, numpy, playwright(chromium)가 필요하다.
 
-## 머지
+## 머지와 릴리즈
 
-PR은 `tools/smoke_test.py`를 통과하면 묻지 않고 머지한다. 저장소 소유자가 2026-12-25에 카드 서바이벌 모드 저장소의 머지를 상시 승인했다. main에 바로 푸시하지 않고 PR을 거친다.
+PR은 `tools/smoke_test.py`와 CI(`release.yml`)를 통과하면 묻지 않고 머지한다. 저장소 소유자가 2026-12-25에 카드 서바이벌 모드 저장소의 머지를 상시 승인했다. main에 바로 푸시하지 않고 PR을 거친다.
+
+머지하면 CI가 `Plugin.cs`의 버전으로 릴리즈를 만든다. 그러므로 모드 내용을 바꾸는 PR에서는 버전을 올려야 하고, 올리지 않으면 CI가 실패한다. 문서나 도구만 바뀐 머지는 릴리즈를 만들지 않는다. 릴리즈 본문은 `.github/release-notes.md`에 PR 제목 목록이 붙은 것이다.
+
+CI에는 게임 파일이 없어 `stubs/`의 선언으로 빌드한다. 모드가 새로운 게임 형식이나 멤버를 쓰면 `stubs/Assembly-CSharp.cs`에도 추가하고 `python tools/check_stubs.py`로 게임 파일로 빌드한 것과 바이트까지 같은지 확인한다.

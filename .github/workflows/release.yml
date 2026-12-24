@@ -1,0 +1,109 @@
+name: Release
+
+# PR에서는 빌드와 버전만 확인한다. main에 머지되면 새 버전일 때 GitHub 릴리즈를 만든다.
+# 버전은 Plugin.cs의 BepInPlugin 하나로 관리한다. 같은 버전의 릴리즈가 이미 있으면 아무것도 만들지 않는다.
+# 게임 파일은 CI에 없으므로 stubs의 선언으로 빌드한다(tools/check_stubs.py 참고).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  MOD: Schoolgirl
+  # 압축 파일 안에서 모드 폴더가 들어갈 위치
+  ZIP_ROOT: Schoolgirl
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      released: ${{ steps.version.outputs.released }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^\[BepInPlugin\(.*"([0-9]+\.[0-9]+\.[0-9]+)"\)\]\s*$/\1/p' "src/$MOD/Plugin.cs")
+          test -n "$version" || { echo "::error::src/$MOD/Plugin.cs에서 버전을 찾지 못했습니다."; exit 1; }
+          released=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "any(.[]; .tag_name == \"v$version\")")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "released=$released" >> "$GITHUB_OUTPUT"
+          echo "v$version, 이미 릴리즈됨: $released"
+
+      - name: Require a version bump when the mod changed
+        if: github.event_name == 'pull_request' && steps.version.outputs.released == 'true'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          changed=$(git diff --name-only "$BASE...HEAD" -- "src/$MOD" ":(exclude)*.csproj")
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "::error file=src/$MOD/Plugin.cs::모드 내용이 바뀌었는데 v$VERSION은 이미 릴리즈되었습니다. Plugin.cs의 버전을 올리십시오."
+            exit 1
+          fi
+
+      - name: Build
+        run: dotnet build "src/$MOD" -c Release -p:UseStubs=true
+
+      - name: Package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          out="src/$MOD/bin/Release/net472"
+          # 모드가 아닌 DLL(게임, 유니티, BepInEx)이 섞이면 배포하지 않는다.
+          extra=$(find "$out" -name '*.dll' ! -name "$MOD.dll")
+          test -z "$extra" || { echo "::error::배포하면 안 되는 DLL이 있습니다: $extra"; exit 1; }
+          mkdir -p "stage/$ZIP_ROOT"
+          cp -r "$out/." "stage/$ZIP_ROOT/"
+          (cd stage && zip -qr "../$MOD-$VERSION.zip" .)
+          unzip -l "$MOD-$VERSION.zip"
+          sha256sum "$out/$MOD.dll"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: ${{ env.MOD }}-*.zip
+          if-no-files-found: error
+
+  release:
+    name: release
+    needs: build
+    if: github.event_name == 'push' && needs.build.outputs.released == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "$MOD-$VERSION.zip" \
+            --target "$GITHUB_SHA" --title "여고생 $VERSION" \
+            --notes-file .github/release-notes.md --generate-notes
