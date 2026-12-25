@@ -23,8 +23,7 @@ internal static class Journal
     private const string ShedEntrance = "b422a356e0b8df64a966c8178495af72";
     private const string MudHutEntrance = "a56409d0f788ebc40bb2bed9c0d32710";
     private const string StoneHutEntrance = "e6198e12cc0ecd24582df79879a1262f";
-    private const string WaterReservoir = "536f722edbb5e9e4b959b1f3ad25f648";
-    private const string WaterReservoirFull = "77dec6b416715ba4f8df2d8a572c6194";
+    private const string Cistern = "efcd6982c566b5c4ab2851da091618ab";      // 저수조. 물이 증발하는 집수지(WaterReservoir)와 다른 시설이다
     private const string ClayBowl = "a968f3eaffc6b9743b82982b5af2ab8c";
     private const string CookingPot = "5d5ebb1bb10a9904fa2dfd8d58f21048";
     private const string StoveOff = "63badea3ab5d34c4792e9d9b1f35563d";
@@ -45,7 +44,7 @@ internal static class Journal
         ["ObjS1_Spear"] = "a15f0de2c7b94e63b08d4f7a9c216e03",
         ["ObjS2_KillMacaque"] = "a15f0de2c7b94e63b08d4f7a9c216e04",
         ["ObjS2_Hut"] = "a15f0de2c7b94e63b08d4f7a9c216e05",
-        ["ObjS2_Reservoir"] = "a15f0de2c7b94e63b08d4f7a9c216e06",
+        ["ObjS2_Cistern"] = "a15f0de2c7b94e63b08d4f7a9c216e06",
         ["ObjS4_Den"] = "a15f0de2c7b94e63b08d4f7a9c216e07",
         ["ObjS4_Housing"] = "a15f0de2c7b94e63b08d4f7a9c216e08",
         ["ObjS4_Deviation"] = "a15f0de2c7b94e63b08d4f7a9c216e09",
@@ -88,7 +87,7 @@ internal static class Journal
         var carcass = CardNamed(MacaqueCarcass);
         var macaque = Cards("ObjS2_KillMacaque", AnyOf(carcass.UniqueID));
         var hut = Cards("ObjS2_Hut", AnyOf(ShedEntrance, MudHutEntrance, StoneHutEntrance));
-        var reservoir = Cards("ObjS2_Reservoir", AnyOf(WaterReservoir, WaterReservoirFull));
+        var cistern = Cards("ObjS2_Cistern", AnyOf(Cistern));
         var pot = Cards("ObjS2_CookingPot", AnyOf(CookingPot));
 
         // 하우징
@@ -130,7 +129,7 @@ internal static class Journal
 
         Entries(p1, (drink, bottle.LiquidImages[0].LiquidImage), (bed, Card(LeafBed).CardImage), (spear, CardNamed("SpearRustic").CardImage));
         Entries(settleIn, (parachute, Parachute.Model.CardImage), (bowl, Card(ClayBowl).CardImage), (macaque, carcass.CardImage));
-        Entries(p2, (hut, Card(ShedEntrance).CardImage), (reservoir, CardNamed("Bp_WaterReservoir").CardImage), (pot, Card(CookingPot).CardImage));
+        Entries(p2, (hut, Card(ShedEntrance).CardImage), (cistern, Card(Cistern).CardImage), (pot, Card(CookingPot).CardImage));
         Entries(housingPage, (stove, Card(StoveOn).CardImage), (loom, Card(LoomEmpty).CardImage), (furniture, Card(Table).CardImage), (realBed, Card(BedWooden).CardImage), (door, Card(Door).CardImage));
         Entries(deviationPage, (alcohol, CardNamed("Waterskin").CardImage), (uniform, skirt.CardImage), (binge, CardNamed("ChickenSandwich").CardImage), (primitive, CardNamed("LeafSKirt").CardImage));
 

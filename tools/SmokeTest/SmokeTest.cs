@@ -68,6 +68,7 @@ public class SmokeTest : BaseUnityPlugin
         }
         if (stack.Count == 0) Logger.LogInfo("SMOKE DONE");
         yield return Shot("end");
+        yield return new WaitForSecondsRealtime(5f);      // BepInEx는 로그를 2초마다 저장한다. 바로 끄면 마지막 줄이 빠져 실패로 판정된다
         Application.Quit();
     }
 
@@ -244,7 +245,11 @@ public class SmokeTest : BaseUnityPlugin
         foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "ClayBowl", "CookingPot", "StoveExtinguished", "LoomEmpty", "ChairPlaced" })
             yield return Give(card);
         yield return Wait(1);
-        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_Reservoir", "ObjS2_ClayBowl", "ObjS2_CookingPot", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
+        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_ClayBowl", "ObjS2_CookingPot", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
+        Expect("ObjS2_Cistern", false);      // 물이 증발하는 집수지로는 안 된다
+        yield return Give("Cistern");
+        yield return Wait(1);
+        Expect("ObjS2_Cistern");
         Expect("ObjS5_Furniture", false);
         yield return Pages("chair_only", "journalSchoolgirl4_Housing");
         yield return Give("Table");
