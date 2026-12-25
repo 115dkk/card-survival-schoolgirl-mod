@@ -107,12 +107,13 @@ internal static class Content
 
     private static CharacterPerk CreatePerk(List<UniqueIDScriptable> created)
     {
+        // 시작할 때 입은 것의 체온 합은 3.25다. 원작 운동화와 양말만으로 3이라, 교복까지 더우면 맑은 날 첫날에 과열과 탈수로 죽는다.
         var top = Clothing(TShirt, TopId, "SchoolUniformTop", "sua/", 200f,
-            Value("TemperaturePerceived", 2f), Value("SunProtection", 1f), Value("BugProtection", 1f), Value("Armor", 10f),
+            Value("SunProtection", 1f), Value("BugProtection", 1f), Value("Armor", 10f),
             Rate("Structure", 0.1f), Rate("Morale", -0.2f));
         var topGone = Counter(TopGoneId, "SchoolgirlTopGone", 1f);
         var skirt = Clothing(Shorts, SkirtId, "SchoolUniformSkirt", "sua/", 200f,
-            Value("TemperaturePerceived", 0.5f), Rate("Structure", 0.1f), Rate("Morale", -0.1f));
+            Value("TemperaturePerceived", -0.5f), Rate("Structure", 0.1f), Rate("Morale", -0.1f));
         var skirtGone = Counter(SkirtGoneId, "SchoolgirlSkirtGone", 1f);
         CountWhenGone(top, topGone);
         CountWhenGone(skirt, skirtGone);
@@ -153,8 +154,9 @@ internal static class Content
         perk.PerkIcon = top.CardImage;
         perk.DifficultyRating = -500;
         perk.AddedCards = new[] { bottle };
+        // 수분은 원작의 180에 60을 얹는다. 비행기에서 마시고 온 것으로 한다.
         // 원작은 표류자를 기준으로 불결함을 350에서 시작하고 낙하산 특성이 225를 뺀다. 여고생은 방금 비행기에서 내렸으므로 0에서 시작한다. 0 아래로는 내려가지 않는다.
-        perk.StartingStatModifiers = new[] { Value("Filth", -Stat("Filth").BaseValue) };
+        perk.StartingStatModifiers = new[] { Value("Filth", -Stat("Filth").BaseValue), Value("Hydration", 60f) };
         perk.EquippedCards = new[] { backpack, top, Card(TShirt), skirt, Card(Underwear), Card(Socks), Card(Sneakers) };
         return perk;
     }

@@ -129,6 +129,11 @@ public class SmokeTest : BaseUnityPlugin
         Check(Has("MacaqueDenEntrance"), "den is on the board");
         var filth = GM.AllStats.First(s => s.StatModel.name == "Filth").CurrentBaseValue;
         Check(filth >= 0f && filth <= 5f, "starts clean, filth " + filth);
+        var water = GM.AllStats.First(s => s.StatModel.name == "Hydration").CurrentBaseValue;
+        Check(water >= 235f && water <= 240f, "starts well hydrated, " + water);
+        var heat = girl.CharacterPerks.Last().EquippedCards.Where(c => c.PassiveStatEffects != null).SelectMany(c => c.PassiveStatEffects)
+            .Where(e => e.Stat && e.Stat.name == "TemperaturePerceived").Sum(e => e.ValueModifier.x);
+        Check(heat == 3.25f, "starting clothes warm by 3.25, got " + heat);
         Check(Has("ParachuteDeployed"), "parachute is on the board");
         Check(GM.CurrentEnvironment.name == "Env_JungleHighlands", "starts in the highlands");
         yield return Shot("board");
