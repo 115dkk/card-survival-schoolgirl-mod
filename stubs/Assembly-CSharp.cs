@@ -342,6 +342,7 @@ public class CharacterPerk : CompletableObject
     public int DifficultyRating;
     public CardData[] AddedCards;
     public CardData[] EquippedCards;
+    public StatModifier[] StartingStatModifiers;
 }
 
 public class PerkGroup : UniqueIDScriptable
