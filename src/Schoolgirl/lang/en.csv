@@ -3,7 +3,7 @@ Schoolgirl_CharacterDescription,All you did was sign up for a "real-life battle 
 Pk_2_Schoolgirl_PerkName,Schoolgirl
 Pk_2_Schoolgirl_PerkDescription,Start in a school uniform, with gym clothes and a tumbler of water in your backpack and a cola in your pocket.
 Pk_5_RiceCulture_PerkName,Rice Culture
-Pk_5_RiceCulture_PerkDescription,You are good at finding rice.
+Pk_5_RiceCulture_PerkDescription,You know what a rice plant is.
 Event_SchoolgirlIntro1_CardName,Parachute
 Event_SchoolgirlIntro1_CardDescription,I opened my eyes, still hanging from my parachute.\n\nThey said there would be a hundred contestants. An enemy nearby would have been scary, sure, but it should not be this quiet.
 Event_SchoolgirlIntro1_ActionName,So... did I win?
@@ -17,7 +17,7 @@ Event_SchoolgirlIntro4_CardName,Macaque Den
 Event_SchoolgirlIntro4_CardDescription,Something in that cave is watching me. I do not like it...
 Event_SchoolgirlIntro4_ActionName,I had better get ready. Fast.
 SchoolUniformTop_CardName,School Uniform Top
-SchoolUniformTop_CardDescription,A knit vest over a shirt. Both are thin so it is not as hot as it looks. Still it catches whenever I raise my arms. Nobody designed this for an island.\n\n<b>Must be equipped to have an effect.</b>
+SchoolUniformTop_CardDescription,The summer uniform: a short-sleeved shirt and a tie. It is thin enough to stay cool but it catches whenever I raise my arms. Nobody designed this for an island.\n\n<b>Must be equipped to have an effect.</b>
 SchoolUniformSkirt_CardName,School Uniform Skirt
 SchoolUniformSkirt_CardDescription,Hopeless for pushing through undergrowth. It keeps out neither sun nor bugs. At least it is breezy.\n\n<b>Must be equipped to have an effect.</b>
 GymJacket_CardName,Gym Jacket

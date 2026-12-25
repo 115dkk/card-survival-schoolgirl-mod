@@ -42,7 +42,7 @@ python tools/render_sua.py <sua> <렌더 폴더>            # 자세와 카메�
 python tools/make_art.py <렌더 폴더>
 ```
 
-pillow, numpy, playwright(chromium)가 필요하다.
+pillow, numpy, playwright(chromium)가 필요하다. 교복은 하복이다. sua의 교복에는 니트 조끼가 있어서 `tools/summer_uniform.py`가 렌더링할 때만 조끼 텍스처를 흰 셔츠로 바꾼다.
 
 ## 머지와 릴리즈
 
