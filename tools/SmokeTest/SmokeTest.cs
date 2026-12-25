@@ -159,6 +159,9 @@ public class SmokeTest : BaseUnityPlugin
         yield return new WaitForSecondsRealtime(2f);
         Dump("after cola");
         Check(!bottle.ContainedLiquid, "bottle is empty after drinking");
+        // 0.2.6에서 넘어온 저장 파일. 낙하산이 남아 있으면 과제도 남아 있어야 한다.
+        yield return LoadOldSave();
+        Check(Has("ParachuteDeployed") && Time("SchoolgirlParachuteGone") == 0, "old save with a parachute keeps the task open");
         yield return Journal();
 
         Check(GameLoad.Instance.SaveGame(0, false), "saves");
@@ -172,6 +175,30 @@ public class SmokeTest : BaseUnityPlugin
         Check(objectives.All(o => o.Complete), "journal survives a reload, missing: " + Missing());
         Check(Has("LeafSKirt") && Has("ShirtCloth") && GM.CurrentEnvironment.name == "Env_MacaqueDen", "cards survive a reload");
         yield return Shot("loaded");
+
+        // 낙하산을 이미 다 자른 0.2.6 저장 파일에서는 과제를 끝낸 것으로 쳐야 한다.
+        yield return LoadOldSave();
+        yield return Wait(1);
+        objectives = GM.AllObjectives.Where(o => o.name.StartsWith("ObjS")).ToArray();
+        Expect("ObjS2_Parachute");
+        Check(objectives.All(o => o.Complete), "journal survives an old save, missing: " + Missing());
+    }
+
+    /// <summary>저장한 뒤 0.2.7에서 추가한 수치와 과제를 저장 데이터에서 지우고 불러온다.</summary>
+    private IEnumerator LoadOldSave()
+    {
+        Check(GameLoad.Instance.SaveGame(0, false), "saves for the old save test");
+        yield return new WaitForSecondsRealtime(1f);
+        var save = GameLoad.Instance.Games[0].MainData;
+        var stats = save.AllStats.RemoveAll(s => s.StatID.Contains("3be0f7a4d2c84d1e9f56a08b7c12e404"));
+        var tasks = save.AllObjectives.RemoveAll(o => o.UniqueID.Contains("a15f0de2c7b94e63b08d4f7a9c216e14"));
+        Check(stats == 1 && tasks == 1, $"removed the new data, {stats} and {tasks}");
+        save.StatsDict.Clear();
+        save.ObjectivesDict.Clear();
+        GameLoad.Instance.LoadGame(0);
+        yield return new WaitForSecondsRealtime(1f);
+        yield return WaitForGame();
+        yield return new WaitForSecondsRealtime(2f);
     }
 
     private Objective[] objectives;
@@ -187,7 +214,7 @@ public class SmokeTest : BaseUnityPlugin
     private IEnumerator Journal()
     {
         objectives = GM.AllObjectives.Where(o => o.name.StartsWith("ObjS")).ToArray();
-        Check(objectives.Length == 19, "19 journal objectives, got " + objectives.Length);
+        Check(objectives.Length == 22, "22 journal objectives, got " + objectives.Length);
         Check(objectives.All(o => o.IsAlive()), "every objective is in the journal");
         Expect("ObjS1_DrinkCola");
         Check(objectives.Count(o => o.Complete) == 1, "nothing else is complete yet");
@@ -201,11 +228,23 @@ public class SmokeTest : BaseUnityPlugin
 
         allowRaids = false;     // 여기부터는 과제만 확인한다. 습격은 무작위라 시험을 멈추게 한다
 
+        // 낙하산은 두 번 잘라야 없어진다.
+        yield return Give("KnifeMilitary");
+        for (var cut = 1; cut <= 2; cut++)
+        {
+            Expect("ObjS2_Parachute", false);
+            var parachute = Find("ParachuteDeployed");
+            yield return GameManager.PerformCardOnCardAction(parachute.CardModel.CardInteractions[0], Find("KnifeMilitary"), parachute);
+            yield return Wait(1);
+        }
+        Check(!Has("ParachuteDeployed"), "parachute is gone");
+        Expect("ObjS2_Parachute");
+
         // 살아남기와 하우징
-        foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "StoveExtinguished", "LoomEmpty", "ChairPlaced" })
+        foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "ClayBowl", "CookingPot", "StoveExtinguished", "LoomEmpty", "ChairPlaced" })
             yield return Give(card);
         yield return Wait(1);
-        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_Reservoir", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
+        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_Reservoir", "ObjS2_ClayBowl", "ObjS2_CookingPot", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
         Expect("ObjS5_Furniture", false);
         yield return Pages("chair_only", "journalSchoolgirl4_Housing");
         yield return Give("Table");

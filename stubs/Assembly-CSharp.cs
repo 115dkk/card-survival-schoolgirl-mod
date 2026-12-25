@@ -56,7 +56,16 @@ public class GameManager : MBSingleton<GameManager>
 {
     public Dictionary<GameStat, InGameStat> StatsDict;
     public bool IsCatchingUp { get; private set; }
+    public GameSaveData CurrentSaveData => null;
 }
+
+public class GameSaveData
+{
+    public Dictionary<string, StatSaveData> StatsDict;
+    public bool HasCardsData => false;
+}
+
+public class StatSaveData { }
 
 public class GraphicsManager : MBSingleton<GraphicsManager>
 {
@@ -124,6 +133,7 @@ public class CardData : UniqueIDScriptable
     public EquipmentTag[] EquipmentTags;
     public bool CannotBeTrashed;
     public DurabilityStat UsageDurability;
+    public DurabilityStat Progress;
     public CardOnCardAction[] CardInteractions;
     public List<DismantleCardAction> DismantleActions;
     public StatModifier[] PassiveStatEffects;

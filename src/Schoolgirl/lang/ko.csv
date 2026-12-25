@@ -37,13 +37,20 @@ ObjS1_LeafBed_ObjectiveDescription,나뭇잎 침대 만들기
 ObjS1_LeafBed_Content,일단 잠은 자야 할 모양이다. 아까 돌아다니면서 거미를 본 것 같다.
 ObjS1_Spear_ObjectiveDescription,창 만들기
 ObjS1_Spear_Content,불쾌한 시선이 자꾸 느껴진다. 비록 총은 없지만 이거라도...
-journalSchoolgirl2_PageTitle,버티기
+journalSchoolgirl2_SettleIn_PageTitle,적응하기
+ObjS2_Parachute_ObjectiveDescription,낙하산 분해하기
+ObjS2_Parachute_Content,덕분에 살아서 내려왔지만 다시 탈 일은 없다. 천이랑 줄이라도 건지자.
+ObjS2_ClayBowl_ObjectiveDescription,점토 그릇 만들기
+ObjS2_ClayBowl_Content,미술 수행평가였다면 감점이겠지. 여기서는 물만 안 새면 만점이다.
 ObjS2_KillMacaque_ObjectiveDescription,원숭이 잡기
 ObjS2_KillMacaque_Content,스토커를 죽였다! 하지만 여전히 불쾌해.
+journalSchoolgirl2_PageTitle,버티기
 ObjS2_Hut_ObjectiveDescription,오두막 만들기
 ObjS2_Hut_Content,지붕이 있는 삶이 그리워.
-ObjS2_Reservoir_ObjectiveDescription,집수지 만들기
-ObjS2_Reservoir_Content,이렇게 장마철이 있으면, 비가 안 오는 시기도 있지 않을까?
+ObjS2_Reservoir_ObjectiveDescription,저수조 만들기
+ObjS2_Reservoir_Content,첫날부터 목말라 죽는 줄 알았다. 그런 건 두 번 다시 겪기 싫어.
+ObjS2_CookingPot_ObjectiveDescription,요리용 솥 만들기
+ObjS2_CookingPot_Content,삼시 세끼 구운 것만 먹을 수는 없다. 국물이 필요해.
 journalSchoolgirl3_Liberation_PageTitle,여고생의 해방
 journalSchoolgirl3_Liberation_Content,학교도, 학원도, 잔소리도 없다. 이왕 갇힌 거 하고 싶은 건 다 해 보자.
 ObjS4_Den_ObjectiveDescription,긴꼬리원숭이 동굴의 끝을 확인하기
