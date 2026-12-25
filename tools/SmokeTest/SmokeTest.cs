@@ -247,7 +247,7 @@ public class SmokeTest : BaseUnityPlugin
     private IEnumerator Journal()
     {
         objectives = GM.AllObjectives.Where(o => o.name.StartsWith("ObjS")).ToArray();
-        Check(objectives.Length == 22, "22 journal objectives, got " + objectives.Length);
+        Check(objectives.Length == 25, "25 journal objectives, got " + objectives.Length);
         Check(objectives.All(o => o.IsAlive()), "every objective is in the journal");
         Expect("ObjS1_DrinkCola");
         Check(objectives.Count(o => o.Complete) == 1, "nothing else is complete yet");
@@ -272,6 +272,27 @@ public class SmokeTest : BaseUnityPlugin
         }
         Check(!Has("ParachuteDeployed"), "parachute is gone");
         Expect("ObjS2_Parachute");
+
+        // 먹고 살기. 맨밥은 레시피로 만든 요리가 아니다.
+        Expect("ObjS2_FindRice", false);
+        yield return Give("RicePlant");
+        yield return Wait(1);
+        Expect("ObjS2_FindRice");
+        foreach (var food in new[] { "RiceCooked", "EggFriedRice" })
+        {
+            Expect("ObjS2_EatDish", false);
+            yield return Give(food);
+            SetStat("Satiation", 40f);
+            yield return GameManager.PerformActionAsEnumerator(Card(food).DismantleActions.First(a => a.ActionName.DefaultText == "Eat"), Find(food), false);
+            yield return new WaitForSecondsRealtime(1f);
+            Check(Time("Satiation") > 40f, "ate " + food);
+            yield return Wait(1);
+        }
+        Expect("ObjS2_EatDish");
+        Expect("ObjS2_RicePaddy", false);
+        yield return Give("RicePaddyEmpty");
+        yield return Wait(1);
+        Expect("ObjS2_RicePaddy");
 
         // 살아남기와 하우징
         foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "ClayBowl", "CookingPot", "StoveExtinguished", "LoomEmpty", "ChairPlaced" })

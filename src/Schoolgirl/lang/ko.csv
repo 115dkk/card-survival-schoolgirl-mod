@@ -46,13 +46,20 @@ ObjS2_ClayBowl_ObjectiveDescription,점토 그릇 만들기
 ObjS2_ClayBowl_Content,미술 수행평가였다면 감점이겠지. 여기서는 물만 안 새면 만점이다.
 ObjS2_KillMacaque_ObjectiveDescription,원숭이 잡기
 ObjS2_KillMacaque_Content,스토커를 죽였다! 하지만 여전히 불쾌해.
+journalSchoolgirl2_EatAndLive_PageTitle,먹고 살기
+ObjS2_CookingPot_ObjectiveDescription,요리용 솥 만들기
+ObjS2_CookingPot_Content,삼시 세끼 구운 것만 먹을 수는 없다. 국물이 필요해.
+ObjS2_FindRice_ObjectiveDescription,벼 찾기
+ObjS2_FindRice_Content,무인도에 그 벼가 있을 줄은 몰랐다...
+ObjS2_EatDish_ObjectiveDescription,아무 요리 먹기
+ObjS2_EatDish_Content,라면 빼면 난생 처음이다.
 journalSchoolgirl2_PageTitle,버티기
+ObjS2_RicePaddy_ObjectiveDescription,논 만들기
+ObjS2_RicePaddy_Content,정겨운 풍경과 맛을 위해.
 ObjS2_Hut_ObjectiveDescription,오두막 만들기
 ObjS2_Hut_Content,지붕이 있는 삶이 그리워.
 ObjS2_Cistern_ObjectiveDescription,저수조 만들기
 ObjS2_Cistern_Content,첫날부터 목말라 죽는 줄 알았다. 그런 건 두 번 다시 겪기 싫어.
-ObjS2_CookingPot_ObjectiveDescription,요리용 솥 만들기
-ObjS2_CookingPot_Content,삼시 세끼 구운 것만 먹을 수는 없다. 국물이 필요해.
 journalSchoolgirl3_Liberation_PageTitle,여고생의 해방
 journalSchoolgirl3_Liberation_Content,학교도, 학원도, 잔소리도 없다. 이왕 갇힌 거 하고 싶은 건 다 해 보자.
 ObjS4_Den_ObjectiveDescription,긴꼬리원숭이 동굴의 끝을 확인하기

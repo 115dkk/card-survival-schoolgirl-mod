@@ -36,6 +36,20 @@ internal static class Journal
     private const string BedWooden = "0c3516c0a8a0a3849bffa69d858111f7";
     private const string Door = "ac4f41052ca83ab43961f21270259714";
 
+    private const string RicePlant = "b32169d90c4f5164785b756f136a3cc9";
+    private const string RicePaddy = "53c18cb8c8b677e468dcb525fb5ae5da";
+    private const string RicePaddyEmpty = "0f6f84da9dabfa14dbcd0ea608618326";
+
+    // 요리 탭의 레시피로 만드는 음식. 냄비에서 꺼내 먹는 것은 꺼낸 카드, 염지한 것은 다 마른 카드다.
+    // 불에 굽거나 삶기만 한 것과, 레시피로 만들어도 음료인 것은 치지 않는다.
+    private static readonly string[] Dishes =
+    {
+        "ChickenSandwich", "CoconutFish", "IslandChicken", "FriedPuffballs", "FishNChips", "MacaqueSkewers", "LizardFry", "SagoSlime", "FishTaco",
+        "SeafoodCup", "DrunkenCrab", "EggFriedRice", "Sushi", "OysterMeatBaked", "JungleSalad", "FishOmelette", "HoneyGlazedPork", "GoatStew", "YamCurry", "HeartyFeast",
+        "CandiedGinger", "HoneyCandy", "YamJam", "FriedBanana", "SagoCake",
+        "FishSalted", "MeatSaltedDried", "BoneBroth", "Cheese", "Butter", "ProteinBar"
+    };
+
     // 저장 파일에 남는 값이므로 바꾸면 안 된다.
     private static readonly Dictionary<string, string> Ids = new Dictionary<string, string>
     {
@@ -60,7 +74,10 @@ internal static class Journal
         ["ObjS5_Bed"] = "a15f0de2c7b94e63b08d4f7a9c216e13",
         ["ObjS2_Parachute"] = "a15f0de2c7b94e63b08d4f7a9c216e14",
         ["ObjS2_ClayBowl"] = "a15f0de2c7b94e63b08d4f7a9c216e15",
-        ["ObjS2_CookingPot"] = "a15f0de2c7b94e63b08d4f7a9c216e16"
+        ["ObjS2_CookingPot"] = "a15f0de2c7b94e63b08d4f7a9c216e16",
+        ["ObjS2_FindRice"] = "a15f0de2c7b94e63b08d4f7a9c216e17",
+        ["ObjS2_EatDish"] = "a15f0de2c7b94e63b08d4f7a9c216e18",
+        ["ObjS2_RicePaddy"] = "a15f0de2c7b94e63b08d4f7a9c216e19"
     };
 
     private static List<UniqueIDScriptable> created;
@@ -89,6 +106,10 @@ internal static class Journal
         var hut = Cards("ObjS2_Hut", AnyOf(ShedEntrance, MudHutEntrance, StoneHutEntrance));
         var cistern = Cards("ObjS2_Cistern", AnyOf(Cistern));
         var pot = Cards("ObjS2_CookingPot", AnyOf(CookingPot));
+        // 이전 판에서 벼를 이미 베거나 심은 게임도 있으므로 벼에서 나온 것도 인정한다.
+        var rice = Cards("ObjS2_FindRice", AnyOf(new[] { RicePlant }.Concat(new[] { "RiceStalks", "RiceGrains", "RiceCooked", "CropPlotRice", "RicePaddy" }.Select(n => CardNamed(n).UniqueID)).ToArray()));
+        var dish = Eat("ObjS2_EatDish", Dishes);
+        var paddy = Cards("ObjS2_RicePaddy", AnyOf(RicePaddyEmpty, RicePaddy));
 
         // 하우징
         var stove = Cards("ObjS5_Stove", AnyOf(StoveOff, StoveOn));
@@ -118,6 +139,7 @@ internal static class Journal
 
         var p1 = Page("journalTourist1_Priorities", "journalSchoolgirl1");
         var settleIn = Page("journalTourist1_Priorities", "journalSchoolgirl2_SettleIn");
+        var eatAndLive = Page("journalTourist1_Priorities", "journalSchoolgirl2_EatAndLive");
         var p2 = Page("journalTourist1_Priorities", "journalSchoolgirl2");
         var p3 = Page("journalTourist5_HolidayToRemember", "journalSchoolgirl3_Liberation");
         var housingPage = Page("journalTourist5_PartyTime", "journalSchoolgirl4_Housing");
@@ -129,7 +151,8 @@ internal static class Journal
 
         Entries(p1, (drink, bottle.LiquidImages[0].LiquidImage), (bed, Card(LeafBed).CardImage), (spear, CardNamed("SpearRustic").CardImage));
         Entries(settleIn, (parachute, Parachute.Model.CardImage), (bowl, Card(ClayBowl).CardImage), (macaque, carcass.CardImage));
-        Entries(p2, (hut, Card(ShedEntrance).CardImage), (cistern, Card(Cistern).CardImage), (pot, Card(CookingPot).CardImage));
+        Entries(eatAndLive, (pot, Card(CookingPot).CardImage), (rice, Card(RicePlant).CardImage), (dish, CardNamed("EggFriedRice").CardImage));
+        Entries(p2, (paddy, Card(RicePaddy).CardImage), (hut, Card(ShedEntrance).CardImage), (cistern, Card(Cistern).CardImage));
         Entries(housingPage, (stove, Card(StoveOn).CardImage), (loom, Card(LoomEmpty).CardImage), (furniture, Card(Table).CardImage), (realBed, Card(BedWooden).CardImage), (door, Card(Door).CardImage));
         Entries(deviationPage, (alcohol, CardNamed("Waterskin").CardImage), (uniform, skirt.CardImage), (binge, CardNamed("ChickenSandwich").CardImage), (primitive, CardNamed("LeafSKirt").CardImage));
 
@@ -164,8 +187,9 @@ internal static class Journal
         condition.Content = Text("journalSchoolgirl5_FacingDestiny_Content");
 
         Link(p1, null, settleIn);
-        Link(settleIn, p1, p2);
-        Link(p2, settleIn, p3);
+        Link(settleIn, p1, eatAndLive);
+        Link(eatAndLive, settleIn, p2);
+        Link(p2, eatAndLive, p3);
         Link(p3, p2, destiny);
         Link(housingPage, p3, null);
         Link(deviationPage, p3, null);
@@ -173,7 +197,7 @@ internal static class Journal
         Link(destiny, p3, null);
         Link(escape, destiny, null);
         Link(home, destiny, null);
-        return Displayer(p1, new List<ContentPage> { p1, settleIn, p2, p3, housingPage, deviationPage, checklistPage, destiny, escape, home });
+        return Displayer(p1, new List<ContentPage> { p1, settleIn, eatAndLive, p2, p3, housingPage, deviationPage, checklistPage, destiny, escape, home });
     }
 
     private static void TwoPart(ContentPage page, Objective goal, string field, params CardData[] cards)
@@ -224,6 +248,18 @@ internal static class Journal
         {
             new ActionSubObjective { ObjectiveName = "Action", CompletionWeight = 1, OnCard = card, ActionName = action }
         });
+        return o;
+    }
+
+    /// <summary>음식 가운데 아무거나 하나를 먹으면 끝난다. 먹는 행동의 이름은 음식마다 조금씩 다르다.</summary>
+    private static Objective Eat(string name, params string[] foods)
+    {
+        var o = Objective(name);
+        Set(o, "ActionObjectives", foods.Select(CardNamed).Select(food => new ActionSubObjective
+        {
+            ObjectiveName = "Eat", CompletionWeight = 1, OnCard = food,
+            ActionName = food.DismantleActions.Select(a => a.ActionName.DefaultText).First(a => a is "Eat" or "Eat Fish" or "Drink")
+        }).ToList());
         return o;
     }
 
