@@ -243,6 +243,7 @@ public abstract class SubObjective
 {
     public string ObjectiveName;
     public int CompletionWeight;
+    public bool Complete { get; protected set; }
 }
 
 public class ActionSubObjective : SubObjective

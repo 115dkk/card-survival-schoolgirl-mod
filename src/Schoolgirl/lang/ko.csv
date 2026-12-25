@@ -25,14 +25,14 @@ GymPants_CardDescription,다리를 다 덮어 수풀에 긁히지 않는다. 교
 SchoolBackpack_CardName,배낭
 SchoolBackpack_CardDescription,체육 수업이 있는 날이라 다행이다. <b>장비 슬롯에 장착할 수 있다</b>
 ColaBottle_CardName,코카콜라 병
-ColaBottle_CardDescription,허리가 잘록한 플라스틱 병. 다 마시고 나면 물통으로 쓸 수 있다.
+ColaBottle_CardDescription,허리가 잘록한 플라스틱 병. 물통으로 쓸 수 있다.
 Tumbler_CardName,텀블러
 Tumbler_CardDescription,학교에 매일 들고 다니던 텀블러. 뚜껑이 있어 물이 쏟아지지 않는다.
 LQ_Cola_CardName,콜라
 LQ_Cola_CardDescription,미지근하지만 콜라는 콜라다. 이 섬에 하나뿐일 것이다.
 journalSchoolgirl1_PageTitle,정신 차리기
 ObjS1_DrinkCola_ObjectiveDescription,코카콜라 마시기
-ObjS1_DrinkCola_Content,에라 모르겠다. 머리를 돌리기 위해, 당분이나 주입하자고.
+ObjS1_DrinkCola_Content,에라 모르겠다. 당분이나 주입하면 머리가 좀 돌겠지.
 ObjS1_LeafBed_ObjectiveDescription,나뭇잎 침대 만들기
 ObjS1_LeafBed_Content,일단 잠은 자야 할 모양이다. 아까 돌아다니면서 거미를 본 것 같다.
 ObjS1_Spear_ObjectiveDescription,창 만들기
@@ -54,30 +54,30 @@ ObjS4_Deviation_ObjectiveDescription,일탈
 ObjS4_Deviation_Content,사회에선 할 수 없지만, 무인도에 가둔 놈들이 잘못한 거야.
 journalSchoolgirl4_Housing_PageTitle,하우징 하기
 ObjS5_Stove_ObjectiveDescription,화덕
-ObjS5_Stove_Content,급식까지는 바라지도 않는다. 따뜻한 밥 한 끼면 된다.
+ObjS5_Stove_Content,직접 만든 솥과 요리는 조악하기 짝이 없다. 어쩔 수 없다.
 ObjS5_Loom_ObjectiveDescription,베틀
-ObjS5_Loom_Content,재봉틀은 없으니 이걸로 참자. 천부터 짜야 옷이 나온다.
+ObjS5_Loom_Content,사람에게 의식주가 중요하다 했던 것 같다. 옷 만드는 게 이렇게 힘들 줄이야.
 ObjS5_Furniture_ObjectiveDescription,의자와 탁자
 ObjS5_Furniture_Content,바닥에 앉아 먹는 것도 하루 이틀이지.
 ObjS5_Bed_ObjectiveDescription,침대
-ObjS5_Bed_Content,나뭇잎 더미도 해먹도 이제 그만. 허리 펴고 잘 수 있는 멀쩡한 침대가 필요해.
+ObjS5_Bed_Content,허리 펴고 잘 수 있는 멀쩡한 침대가 필요해. 나뭇잎 더미 위에서 자는 삶은 이제 그만...
 ObjS5_Door_ObjectiveDescription,문
 ObjS5_Door_Content,노크도 할 줄 모르는 원숭이들은 출입 금지.
 journalSchoolgirl4_Deviation_PageTitle,일탈
 ObjS6_Alcohol_ObjectiveDescription,술 마시기
 ObjS6_Alcohol_Content,어른들은 이걸 대체 무슨 맛으로 마시는 걸까?
 ObjS6_Uniform_ObjectiveDescription,교복 없애기
-ObjS6_Uniform_Content,복장 검사할 사람도 없다. 찢어서 천으로 쓰든, 다 해질 때까지 입든 상의와 치마 모두 끝을 보자.
+ObjS6_Uniform_Content,야생에 살라고 만든 옷이 아니다. 대충 천으로 써버리자고. 입다가 해져도 된다.
 ObjS6_Binge_ObjectiveDescription,폭식하기
-ObjS6_Binge_Content,급식 줄도, 눈치 줄 사람도 없다. 배가 터지도록 먹어 보자.
+ObjS6_Binge_Content,살찐다고 꼽 줄 사람도 없다. 배가 터지도록 먹어 보자.
 ObjS6_Primitive_ObjectiveDescription,원시인 룩 해보기
 ObjS6_Primitive_Short,대충 원시인 같은 옷을\n입고 하루 보내기.
-ObjS6_Primitive_Content,대충 원시인 같은 옷을 입고 하루를 보내면 된다.
+ObjS6_Primitive_Content,대충 원시인 같은 옷을 입고 하루를 보내면 된다. 우! 우! 우!
 ObjS7_Liberation_ObjectiveDescription,여고생의 해방
 journalSchoolgirl5_FacingDestiny_Content,<b>여고생의 해방</b>에 적은 일을 모두 끝내면 앞으로의 길을 정할 수 있다.
 journalSchoolgirl5_Primitive_PageTitle,원시인 룩
 journalSchoolgirl5_Primitive_Link,체크리스트
 Primitive_Headwear,잎 모자 혹은 머리에 꽃 달기
-Primitive_Shirt,직접 만든 셔츠 (티셔츠는 안 됨)
+Primitive_Shirt,수제 셔츠 (자본주의 티셔츠는 안 됨)
 Primitive_Necklace,꽃, 조개껍질, 진주 목걸이 중 하나
-Primitive_NothingElse,나머지는 가방까지 전부 벗기. 속옷은 괜찮다
+Primitive_NothingElse,원시인 분위기가 나야 해.
