@@ -37,13 +37,20 @@ ObjS1_LeafBed_ObjectiveDescription,Make a leaf bed
 ObjS1_LeafBed_Content,Looks like I will be sleeping here. I think I saw a spider earlier.
 ObjS1_Spear_ObjectiveDescription,Make a spear
 ObjS1_Spear_Content,I keep feeling those nasty eyes on me. It is no gun, but it will have to do...
-journalSchoolgirl2_PageTitle,Hold On
+journalSchoolgirl2_SettleIn_PageTitle,Settle In
+ObjS2_Parachute_ObjectiveDescription,Take the parachute apart
+ObjS2_Parachute_Content,It got me down alive, but I am never jumping again. I may as well keep the cloth and the rope.
+ObjS2_ClayBowl_ObjectiveDescription,Make a clay bowl
+ObjS2_ClayBowl_Content,My art teacher would take points off. Out here, full marks if it does not leak.
 ObjS2_KillMacaque_ObjectiveDescription,Kill a macaque
 ObjS2_KillMacaque_Content,I killed my stalker! It still feels gross, though.
+journalSchoolgirl2_PageTitle,Hold On
 ObjS2_Hut_ObjectiveDescription,Build a hut
 ObjS2_Hut_Content,I miss living under a roof.
 ObjS2_Reservoir_ObjectiveDescription,Build a water reservoir
-ObjS2_Reservoir_Content,If there is a rainy season, there must be a dry one too, right?
+ObjS2_Reservoir_Content,I nearly died of thirst on day one. I never want to go through that again.
+ObjS2_CookingPot_ObjectiveDescription,Make a cooking pot
+ObjS2_CookingPot_Content,I cannot live on grilled food three times a day. I need soup.
 journalSchoolgirl3_Liberation_PageTitle,A Schoolgirl Set Free
 journalSchoolgirl3_Liberation_Content,No school, no cram school, no nagging. If I am stuck here, I will do whatever I want.
 ObjS4_Den_ObjectiveDescription,See the end of the macaque den

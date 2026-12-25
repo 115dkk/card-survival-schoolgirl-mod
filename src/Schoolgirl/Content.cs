@@ -46,6 +46,7 @@ internal static class Content
     private const string TopGoneId = "3be0f7a4d2c84d1e9f56a08b7c12e401";
     private const string SkirtGoneId = "3be0f7a4d2c84d1e9f56a08b7c12e402";
     private const string PrimitiveTimeId = "3be0f7a4d2c84d1e9f56a08b7c12e403";
+    private const string ParachuteGoneId = "3be0f7a4d2c84d1e9f56a08b7c12e404";
     private const string ColaId = "2e85d0c4f79b4136ad5207e8b16c93fa";
     private const string TumblerId = "f0a93b576c1e4de8b2747d9135e6c80b";
     private static readonly string[] IntroIds =
@@ -145,7 +146,9 @@ internal static class Content
         created.AddRange(new[] { top, skirt, jacket, pants, cola, bottle, tumbler, backpack });
 
         PrimitiveLook.Time = Counter(PrimitiveTimeId, "SchoolgirlPrimitiveTime", PrimitiveLook.Ticks);
-        created.AddRange(new[] { topGone, skirtGone, PrimitiveLook.Time });
+        Parachute.Gone = Counter(ParachuteGoneId, "SchoolgirlParachuteGone", 1f);
+        edits.Add(Parachute.CountWhenGone);
+        created.AddRange(new[] { topGone, skirtGone, PrimitiveLook.Time, Parachute.Gone });
         journal = Journal.Create(created, edits, cola, bottle, top, skirt, topGone, skirtGone, PrimitiveLook.Time);
 
         var perk = Clone(Find<CharacterPerk>(PerkTourist), PerkId, "Pk_2_Schoolgirl");

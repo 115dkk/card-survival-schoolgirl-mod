@@ -25,6 +25,8 @@ internal static class Journal
     private const string StoneHutEntrance = "e6198e12cc0ecd24582df79879a1262f";
     private const string WaterReservoir = "536f722edbb5e9e4b959b1f3ad25f648";
     private const string WaterReservoirFull = "77dec6b416715ba4f8df2d8a572c6194";
+    private const string ClayBowl = "a968f3eaffc6b9743b82982b5af2ab8c";
+    private const string CookingPot = "5d5ebb1bb10a9904fa2dfd8d58f21048";
     private const string StoveOff = "63badea3ab5d34c4792e9d9b1f35563d";
     private const string StoveOn = "f124e68738466c44b99b660ff303e7c1";
     private const string LoomEmpty = "2131b26df4baba144b3fcd047dae976b";
@@ -56,7 +58,10 @@ internal static class Journal
         ["ObjS6_Binge"] = "a15f0de2c7b94e63b08d4f7a9c216e10",
         ["ObjS6_Primitive"] = "a15f0de2c7b94e63b08d4f7a9c216e11",
         ["ObjS7_Liberation"] = "a15f0de2c7b94e63b08d4f7a9c216e12",
-        ["ObjS5_Bed"] = "a15f0de2c7b94e63b08d4f7a9c216e13"
+        ["ObjS5_Bed"] = "a15f0de2c7b94e63b08d4f7a9c216e13",
+        ["ObjS2_Parachute"] = "a15f0de2c7b94e63b08d4f7a9c216e14",
+        ["ObjS2_ClayBowl"] = "a15f0de2c7b94e63b08d4f7a9c216e15",
+        ["ObjS2_CookingPot"] = "a15f0de2c7b94e63b08d4f7a9c216e16"
     };
 
     private static List<UniqueIDScriptable> created;
@@ -78,10 +83,13 @@ internal static class Journal
         {
             new TagOnBoardSubObjective { ObjectiveName = "Spear", CompletionWeight = 1, Tag = ByName<CardTag>("tag_Spear"), Quantity = 1 }
         });
+        var parachute = Stats("ObjS2_Parachute", ("Parachute", Parachute.Gone, 1f));
+        var bowl = Cards("ObjS2_ClayBowl", AnyOf(ClayBowl));
         var carcass = CardNamed(MacaqueCarcass);
         var macaque = Cards("ObjS2_KillMacaque", AnyOf(carcass.UniqueID));
         var hut = Cards("ObjS2_Hut", AnyOf(ShedEntrance, MudHutEntrance, StoneHutEntrance));
         var reservoir = Cards("ObjS2_Reservoir", AnyOf(WaterReservoir, WaterReservoirFull));
+        var pot = Cards("ObjS2_CookingPot", AnyOf(CookingPot));
 
         // 하우징
         var stove = Cards("ObjS5_Stove", AnyOf(StoveOff, StoveOn));
@@ -110,6 +118,7 @@ internal static class Journal
         edits.Add(() => raft.CompletedObjectives.Add(Requires(ready, liberation)));
 
         var p1 = Page("journalTourist1_Priorities", "journalSchoolgirl1");
+        var settleIn = Page("journalTourist1_Priorities", "journalSchoolgirl2_SettleIn");
         var p2 = Page("journalTourist1_Priorities", "journalSchoolgirl2");
         var p3 = Page("journalTourist5_HolidayToRemember", "journalSchoolgirl3_Liberation");
         var housingPage = Page("journalTourist5_PartyTime", "journalSchoolgirl4_Housing");
@@ -120,7 +129,8 @@ internal static class Journal
         var home = Page("journalDefault_IslandHome", "journalSchoolgirl6_IslandHome", false);
 
         Entries(p1, (drink, bottle.LiquidImages[0].LiquidImage), (bed, Card(LeafBed).CardImage), (spear, CardNamed("SpearRustic").CardImage));
-        Entries(p2, (macaque, carcass.CardImage), (hut, Card(ShedEntrance).CardImage), (reservoir, CardNamed("Bp_WaterReservoir").CardImage));
+        Entries(settleIn, (parachute, Parachute.Model.CardImage), (bowl, Card(ClayBowl).CardImage), (macaque, carcass.CardImage));
+        Entries(p2, (hut, Card(ShedEntrance).CardImage), (reservoir, CardNamed("Bp_WaterReservoir").CardImage), (pot, Card(CookingPot).CardImage));
         Entries(housingPage, (stove, Card(StoveOn).CardImage), (loom, Card(LoomEmpty).CardImage), (furniture, Card(Table).CardImage), (realBed, Card(BedWooden).CardImage), (door, Card(Door).CardImage));
         Entries(deviationPage, (alcohol, CardNamed("Waterskin").CardImage), (uniform, skirt.CardImage), (binge, CardNamed("ChickenSandwich").CardImage), (primitive, CardNamed("LeafSKirt").CardImage));
 
@@ -154,8 +164,9 @@ internal static class Journal
         condition.Title = Text("ObjS7_Liberation_ObjectiveDescription");
         condition.Content = Text("journalSchoolgirl5_FacingDestiny_Content");
 
-        Link(p1, null, p2);
-        Link(p2, p1, p3);
+        Link(p1, null, settleIn);
+        Link(settleIn, p1, p2);
+        Link(p2, settleIn, p3);
         Link(p3, p2, destiny);
         Link(housingPage, p3, null);
         Link(deviationPage, p3, null);
@@ -163,7 +174,7 @@ internal static class Journal
         Link(destiny, p3, null);
         Link(escape, destiny, null);
         Link(home, destiny, null);
-        return Displayer(p1, new List<ContentPage> { p1, p2, p3, housingPage, deviationPage, checklistPage, destiny, escape, home });
+        return Displayer(p1, new List<ContentPage> { p1, settleIn, p2, p3, housingPage, deviationPage, checklistPage, destiny, escape, home });
     }
 
     private static void TwoPart(ContentPage page, Objective goal, string field, params CardData[] cards)
