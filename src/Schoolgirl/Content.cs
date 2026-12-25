@@ -18,6 +18,7 @@ internal static class Content
     private const string PerkJungleHighlands = "6f30f13ac569b454985607d5264b95f6";
     private const string PerkMacaqueCurse = "5c9da1d564459a64f8f8d3e8c0c4d7c3";
     private const string PerkParachute = "74024cc26285acb4fb5227fad01c0104";
+    private const string PerkHerbologist = "890f1266e24a68d47a29a8186833b165";
     private const string GroupClothing = "38d7c0c818a36a243bc3291ab732bbee";
     private const string TabBackground = "335cd7a47a90df5419abc30a4105db1a";
     private const string EnvJungleHighlands = "61435e60c66c44d4ebc5e91ce3f398d6";
@@ -33,10 +34,12 @@ internal static class Content
     private const string CoconutWater = "8181b39749c241a45b2197486eab3447";
     private const string HolidaySatisfaction = "bfe73a5b1f2bef044ada65af8132e8a8";
     private const string SugarWater = "d20c330654cc0ae459cad0da4003fd23";
+    private const string RiceCooked = "7c0d49069665de946aace89d6e6781ef";
 
     // 저장 파일에 남는 값이므로 바꾸면 안 된다.
     private const string CharacterId = "4d1f0c7b2a9e4c53b6f8e07a915d3c21";
     private const string PerkId = "9a63e2f10b7d4d8e8c15f4a7602be9d8";
+    private const string RiceCultureId = "2d7c51b8e60f4a93b1c84e9f37a5d062";
     private const string TopId = "c27b9d04e5f14a6f9e3801d6ab47f510";
     private const string SkirtId = "18e4a6f97c3b4b02a5d9f36c0e72b8a4";
     private const string GymJacketId = "6fb05c3d91e84f27b48a2e7d10c9f653";
@@ -68,8 +71,10 @@ internal static class Content
         cardImage = Card(IntroTourist).CardImage;
         var created = new List<UniqueIDScriptable>();
         var perk = CreatePerk(created);
-        var character = CreateCharacter(perk, CreateIntro(created));
+        var rice = RiceCulture.Perk = CreateRiceCulture();
+        var character = CreateCharacter(perk, rice, CreateIntro(created));
         created.Add(perk);
+        created.Add(rice);
         created.Add(character);
 
         foreach (var item in created) Register(item);
@@ -79,13 +84,14 @@ internal static class Content
         group.PerksList = group.PerksList.Append(perk).ToArray();
         var tab = Find<PerkTabGroup>(TabBackground);
         tab.ContainedPerks.Insert(tab.ContainedPerks.IndexOf(Find<CharacterPerk>(PerkTourist)) + 1, perk);
+        tab.ContainedPerks.Insert(tab.ContainedPerks.IndexOf(Find<CharacterPerk>(PerkHerbologist)) + 1, rice);
         var mode = Find<global::Gamemode>(Gamemode);
         mode.PlayableCharacters = mode.PlayableCharacters.Append(character).ToArray();
 
         Plugin.Log.LogInfo($"{character.name}: score {character.CharacterScore}, perks {string.Join(", ", character.CharacterPerks.Select(p => p.name))}");
     }
 
-    private static PlayerCharacter CreateCharacter(CharacterPerk perk, CardData intro)
+    private static PlayerCharacter CreateCharacter(CharacterPerk perk, CharacterPerk rice, CardData intro)
     {
         var model = Find<PlayerCharacter>(Tourist);
         var c = Clone(model, CharacterId, "Schoolgirl");
@@ -101,7 +107,7 @@ internal static class Content
         c.InitialStatModifiers = new StatModifier[0];
         c.CharacterPerks = new List<CharacterPerk>
         {
-            Find<CharacterPerk>(PerkJungleHighlands), Find<CharacterPerk>(PerkMacaqueCurse), Find<CharacterPerk>(PerkParachute), perk
+            Find<CharacterPerk>(PerkJungleHighlands), Find<CharacterPerk>(PerkMacaqueCurse), Find<CharacterPerk>(PerkParachute), perk, rice
         };
         return c;
     }
@@ -161,6 +167,19 @@ internal static class Content
         // 원작은 표류자를 기준으로 불결함을 350에서 시작하고 낙하산 특성이 225를 뺀다. 여고생은 방금 비행기에서 내렸으므로 0에서 시작한다. 0 아래로는 내려가지 않는다.
         perk.StartingStatModifiers = new[] { Value("Filth", -Stat("Filth").BaseValue), Value("Hydration", 60f) };
         perk.EquippedCards = new[] { backpack, top, Card(TShirt), skirt, Card(Underwear), Card(Socks), Card(Sneakers) };
+        return perk;
+    }
+
+    /// <summary>효과는 RiceCulture의 패치에 있다. 특성 자체는 물건도 수치도 주지 않는다.</summary>
+    private static CharacterPerk CreateRiceCulture()
+    {
+        var perk = Clone(Find<CharacterPerk>(PerkHerbologist), RiceCultureId, "Pk_5_RiceCulture");
+        perk.PerkName = Text("Pk_5_RiceCulture_PerkName", "Rice Culture");
+        perk.PerkDescription = Text("Pk_5_RiceCulture_PerkDescription");
+        perk.PerkIcon = Card(RiceCooked).CardImage;
+        perk.DifficultyRating = -250;
+        perk.AddedCards = new CardData[0];
+        perk.StartingStatModifiers = new StatModifier[0];
         return perk;
     }
 

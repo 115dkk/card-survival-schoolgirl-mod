@@ -6,6 +6,7 @@
 - `src/Schoolgirl/Journal.cs`: 전용 일지의 쪽과 목표. 원작 관광객 일지와 기본 일지의 쪽을 복제해 배치를 물려받는다.
 - `src/Schoolgirl/PrimitiveLook.cs`: '원시인 룩' 24시간을 틱마다 재는 패치.
 - `src/Schoolgirl/Parachute.cs`: 낙하산을 다 잘랐는지 숨은 수치에 남기는 패치. 수치가 없던 판의 저장 파일도 처리한다.
+- `src/Schoolgirl/RiceCulture.cs`: '쌀밥 문화권' 특성이 있으면 벼를 찾을 때 근시 보정을 빼는 패치.
 - `src/Schoolgirl/GameData.cs`: 원작 데이터 찾기, 복제, 등록, 그림 불러오기.
 - `src/Schoolgirl/ModLanguage.cs`: `lang/*.csv` 불러오기. 비행기 확장 모드에서 가져왔고 `\n` 처리를 추가했다.
 - ModCore와 ModLoader는 쓰지 않는다.
