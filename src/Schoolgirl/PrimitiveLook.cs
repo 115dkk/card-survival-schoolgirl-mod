@@ -9,7 +9,7 @@ namespace Schoolgirl;
 /// '원시인 룩' 과제의 시간을 재고 체크리스트를 만든다. 정해진 차림으로 보낸 틱을 숨은 수치에 쌓고, 차림이 어긋난 틱에는 0으로 되돌린다.
 /// 수치는 원작 수치와 함께 저장되므로 불러온 뒤에도 이어진다.
 /// 윗옷(직접 만든 셔츠)은 반드시 입어야 하고, 티셔츠는 인정하지 않는다.
-/// <see cref="Tolerated"/>에 있는 것은 걸쳐도 된다. 체크리스트에는 속옷 말고는 알리지 않는다.
+/// <see cref="Tolerated"/>에 있는 것은 걸쳐도 되지만 체크리스트에는 알리지 않는다.
 /// </summary>
 internal static class PrimitiveLook
 {
@@ -70,7 +70,7 @@ internal static class PrimitiveLook
         return string.Join("\n", lines);
     }
 
-    private static string Line(bool ok, string text) => ok ? $"<color=#2C6E34>● {text.Trim()}</color>" : $"○ {text.Trim()}";
+    internal static string Line(bool ok, string text) => ok ? $"<color=#2C6E34>● {text.Trim()}</color>" : $"○ {text.Trim()}";
 
     [HarmonyPrefix, HarmonyPatch(typeof(ContentDisplayer), nameof(ContentDisplayer.OpenPage))]
     private static void OnOpenPage(ContentPage _Page)

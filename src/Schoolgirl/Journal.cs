@@ -62,6 +62,9 @@ internal static class Journal
     private static List<UniqueIDScriptable> created;
     private static Objective model;
 
+    // 두 가지를 해야 끝나는 과제. 쪽을 열 때마다 설명 아래에 어느 쪽을 끝냈는지 표시한다.
+    private static readonly List<(ContentPage page, Objective goal, (CardData card, SubObjective part)[] parts)> twoPart = new List<(ContentPage, Objective, (CardData, SubObjective)[])>();
+
     public static ContentDisplayer Create(List<UniqueIDScriptable> register, List<Action> edits, CardData cola, CardData bottle, CardData top, CardData skirt, GameStat topGone, GameStat skirtGone, GameStat primitiveTime)
     {
         created = register;
@@ -121,6 +124,10 @@ internal static class Journal
         Entries(housingPage, (stove, Card(StoveOn).CardImage), (loom, Card(LoomEmpty).CardImage), (furniture, Card(Table).CardImage), (realBed, Card(BedWooden).CardImage), (door, Card(Door).CardImage));
         Entries(deviationPage, (alcohol, CardNamed("Waterskin").CardImage), (uniform, skirt.CardImage), (binge, CardNamed("ChickenSandwich").CardImage), (primitive, CardNamed("LeafSKirt").CardImage));
 
+        twoPart.Clear();
+        TwoPart(housingPage, furniture, "CardsOnBoardObjectives", Card(ChairPlaced), Card(Table));
+        TwoPart(deviationPage, uniform, "StatsObjectives", top, skirt);
+
         // 원시인 룩은 체크리스트 쪽을 따로 둔다. 내용은 쪽을 열 때마다 PrimitiveLook이 지금 차림에 맞춰 바꾼다.
         ref var look = ref deviationPage.Sections[1].Entries[1];
         look.Content = Text("ObjS6_Primitive_Short");      // 버튼과 겹치지 않게 짧게 끊은 문장
@@ -157,6 +164,26 @@ internal static class Journal
         Link(escape, destiny, null);
         Link(home, destiny, null);
         return Displayer(p1, new List<ContentPage> { p1, p2, p3, housingPage, deviationPage, checklistPage, destiny, escape, home });
+    }
+
+    private static void TwoPart(ContentPage page, Objective goal, string field, params CardData[] cards)
+    {
+        var parts = ((System.Collections.IEnumerable)AccessTools.Field(typeof(CompletableObject), field).GetValue(goal)).Cast<SubObjective>();
+        twoPart.Add((page, goal, cards.Zip(parts, (card, part) => (card, part)).ToArray()));
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(ContentDisplayer), nameof(ContentDisplayer.OpenPage))]
+    private static void OnOpenPage(ContentPage _Page)
+    {
+        foreach (var (page, goal, parts) in twoPart)
+        {
+            if (!_Page || page != _Page) continue;
+            var progress = string.Join("  ", parts.Select(p => PrimitiveLook.Line(goal.Complete || p.part.Complete, p.card.CardName)));
+            foreach (var section in page.Sections)
+                for (var i = 0; i < section.Entries.Length; i++)
+                    if (section.Entries[i].RelatedObjective == goal)
+                        section.Entries[i].Content = new LocalizedString { DefaultText = GameData.Text(goal.name + "_Content") + "\n" + progress };
+        }
     }
 
     // ---------- 목표 ----------

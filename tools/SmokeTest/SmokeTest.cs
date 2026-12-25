@@ -195,6 +195,7 @@ public class SmokeTest : BaseUnityPlugin
         yield return Wait(1);
         foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_Reservoir", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
         Expect("ObjS5_Furniture", false);
+        yield return Pages("chair_only", "journalSchoolgirl4_Housing");
         yield return Give("Table");
         yield return Wait(1);
         Expect("ObjS5_Furniture");
@@ -210,6 +211,7 @@ public class SmokeTest : BaseUnityPlugin
         yield return GameManager.PerformActionAsEnumerator(top.CardModel.DismantleActions[0], top, false);
         yield return Wait(1);
         Expect("ObjS6_Uniform", false);
+        yield return Pages("top_only", "journalSchoolgirl4_Deviation");
         // 실제 플레이처럼 내구도를 조금 남기고 시간을 보내 해지게 한다. '해졌다' 창은 Confirm이 닫는다.
         var skirt = Find("SchoolUniformSkirt");
         skirt.CurrentUsageDurability = 1f;
@@ -222,8 +224,12 @@ public class SmokeTest : BaseUnityPlugin
         SetStat("Satiation", 125f);
         yield return Wait(1, false);
         Expect("ObjS6_Binge", false);
-        SetStat("Satiation", 150f);
-        yield return Wait(1, false);
+        // 수치를 직접 올리지 않고 실제로 먹어서 '매우 배부름'이 되게 한다.
+        SetStat("Satiation", 84f);
+        yield return Give("ChickenSandwich");
+        yield return GameManager.PerformActionAsEnumerator(Card("ChickenSandwich").DismantleActions[0], Find("ChickenSandwich"), false);
+        yield return new WaitForSecondsRealtime(1f);
+        Check(Time("Satiation") >= 126f, "ate too much, " + Time("Satiation"));
         Expect("ObjS6_Binge");
         SetStat("Alcohol", 5f);
         yield return Wait(1);
