@@ -1,7 +1,7 @@
 Schoolgirl_CharacterName,Schoolgirl
-Schoolgirl_CharacterDescription,All you did was sign up for a "real-life battle royale"... then you jumped out of the plane and landed on a deserted island!\n\nAll you have is a hopelessly uncomfortable school uniform and a parachute, plus the gym clothes, bottle of Coca-Cola and tumbler in your backpack. There is no sign of the other contestants. And why do the monkeys like you so much?\n\nAt least you are wearing sneakers. And socks. Let the real survival show begin!
+Schoolgirl_CharacterDescription,All you did was sign up for a "real-life battle royale"... then you jumped out of the plane and landed on a deserted island!\n\nAll you have is a hopelessly uncomfortable school uniform and a parachute, plus the gym clothes and tumbler of water in your backpack and the bottle of Coca-Cola in your pocket. There is no sign of the other contestants. And why do the monkeys like you so much?\n\nAt least you are wearing sneakers. And socks. Let the real survival show begin!
 Pk_2_Schoolgirl_PerkName,Schoolgirl
-Pk_2_Schoolgirl_PerkDescription,Start in a school uniform, with gym clothes, a cola and a tumbler in your backpack.
+Pk_2_Schoolgirl_PerkDescription,Start in a school uniform, with gym clothes and a tumbler of water in your backpack and a cola in your pocket.
 Event_SchoolgirlIntro1_CardName,Parachute
 Event_SchoolgirlIntro1_CardDescription,I opened my eyes, still hanging from my parachute.\n\nThey said there would be a hundred contestants. An enemy nearby would have been scary, sure, but it should not be this quiet.
 Event_SchoolgirlIntro1_ActionName,So... did I win?
@@ -54,7 +54,7 @@ ObjS4_Deviation_ObjectiveDescription,Acting out
 ObjS4_Deviation_Content,I could never do this back home, but blame whoever stranded me here.
 journalSchoolgirl4_Housing_PageTitle,Home Decorating
 ObjS5_Stove_ObjectiveDescription,Stove
-ObjS5_Stove_Content,The pots I make and the food I cook in them are both terrible. Oh well.
+ObjS5_Stove_Content,I made the pot and the food myself, so both are crude. Still, a girl has to eat.
 ObjS5_Loom_ObjectiveDescription,Loom
 ObjS5_Loom_Content,Food, clothing and shelter, they said. Nobody said making clothes was this hard.
 ObjS5_Furniture_ObjectiveDescription,Chair and table
@@ -67,7 +67,7 @@ journalSchoolgirl4_Deviation_PageTitle,Acting Out
 ObjS6_Alcohol_ObjectiveDescription,Drink alcohol
 ObjS6_Alcohol_Content,What do grown-ups even like about this?
 ObjS6_Uniform_ObjectiveDescription,Get rid of the uniform
-ObjS6_Uniform_Content,It was never made for the wild. I will just use it for cloth. Wearing it out works too.
+ObjS6_Uniform_Content,These clothes were never meant to be worn in the wild. I will just use them for cloth. Wearing them out works too.
 ObjS6_Binge_ObjectiveDescription,Overeat
 ObjS6_Binge_Content,Nobody is here to call me fat. Time to eat until I burst.
 ObjS6_Primitive_ObjectiveDescription,Go full caveman
@@ -81,3 +81,4 @@ Primitive_Headwear,A woven leaf hat or a flower in my hair
 Primitive_Shirt,A handmade shirt (no capitalist T-shirts)
 Primitive_Necklace,One flower, seashell or pearl necklace
 Primitive_NothingElse,It has to feel like a caveman.
+Primitive_DoesNotFit,does not fit

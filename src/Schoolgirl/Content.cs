@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 using static Schoolgirl.GameData;
@@ -131,10 +132,11 @@ internal static class Content
         bottle.DefaultLiquidContained = new LiquidDrop { LiquidCard = cola, Quantity = new Vector2(300f, 300f) };
         var tumbler = Bottle(TumblerId, "Tumbler");
         tumbler.MaxLiquidCapacity = 450f;
-        tumbler.DefaultLiquidContained = default;
+        tumbler.DefaultLiquidContained = new LiquidDrop { LiquidCard = Card(PlasticBottleFull).DefaultLiquidContained.LiquidCard, Quantity = new Vector2(450f, 450f) };
 
         var backpack = CloneCard(Card(BackpackTourist), BackpackId, "SchoolBackpack");
-        backpack.InventorySlots = new[] { jacket, pants, bottle, tumbler };
+        // 배낭 용량은 500이고 이 셋이 448이다. 콜라까지 넣으면 넘치므로 주머니에 넣어 온 것으로 하고 손패에 준다.
+        backpack.InventorySlots = new[] { jacket, pants, tumbler };
 
         // 원숭이는 옷을 태그로 알아보지만 가방과 병은 목록에 있어야 훔쳐 간다.
         edits.Add(() => LetMacaquesSteal(Card(BackpackTourist), backpack));
@@ -150,8 +152,21 @@ internal static class Content
         perk.PerkDescription = Text("Pk_2_Schoolgirl_PerkDescription");
         perk.PerkIcon = top.CardImage;
         perk.DifficultyRating = -500;
+        perk.AddedCards = new[] { bottle };
         perk.EquippedCards = new[] { backpack, top, Card(TShirt), skirt, Card(Underwear), Card(Socks), Card(Sneakers) };
         return perk;
+    }
+
+    // 원작은 특성이 주는 물건을 바닥에 놓는다. 콜라는 주머니에 넣어 온 것이므로 손패에 놓는다. 저장을 불러올 때는 놓을 칸이 정해져 있어 바뀌지 않는다.
+    [HarmonyPatch]
+    internal static class ColaInPocket
+    {
+        private static MethodBase TargetMethod() => AccessTools.GetDeclaredMethods(typeof(GameManager)).First(m => m.Name == "AddCard" && m.GetParameters().Length > 15);
+
+        private static void Prefix(CardData _Data, ref SlotInfo _Slot)
+        {
+            if (_Slot == null && _Data && _Data.UniqueID == ColaBottleId) _Slot = new SlotInfo(SlotsTypes.Item, -2);
+        }
     }
 
     private static CardData Clothing(string model, string id, string name, string folder, float weight, params StatModifier[] whileWorn)

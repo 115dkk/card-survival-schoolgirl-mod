@@ -68,6 +68,13 @@ public class InGameCardBase : MonoBehaviour
     public CardData CardModel { get; private set; }
 }
 
+public enum SlotsTypes { Item, Base, Location, Event, Environment, Weather, Hand, Blueprint, Equipment, Inventory, Exploration, Explorable, Improvement, EnvDamage }
+
+public class SlotInfo
+{
+    public SlotInfo(SlotsTypes _Type, int _Index = 0) { }
+}
+
 public class InGameStat : MonoBehaviour
 {
     public float CurrentBaseValue;
@@ -333,6 +340,7 @@ public class CharacterPerk : CompletableObject
     public LocalizedString PerkDescription;
     public Sprite PerkIcon;
     public int DifficultyRating;
+    public CardData[] AddedCards;
     public CardData[] EquippedCards;
 }
 

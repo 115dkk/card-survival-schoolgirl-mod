@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace Schoolgirl;
 
-[BepInPlugin("115dkk.Schoolgirl", "Schoolgirl", "0.2.3")]
+[BepInPlugin("115dkk.Schoolgirl", "Schoolgirl", "0.2.4")]
 public class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log;
@@ -21,6 +21,7 @@ public class Plugin : BaseUnityPlugin
         harmony.PatchAll(typeof(Plugin));
         harmony.PatchAll(typeof(PrimitiveLook));
         harmony.PatchAll(typeof(Journal));
+        harmony.PatchAll(typeof(Content.ColaInPocket));
     }
 
     // 카드 데이터가 모두 등록된 뒤, 메인 메뉴가 뜨기 전에 불린다.

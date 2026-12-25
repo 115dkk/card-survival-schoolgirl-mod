@@ -65,7 +65,7 @@ internal static class PrimitiveLook
             n == Shirt ? GameData.Text("Primitive_Shirt") : GameData.CardNamed(n).CardName)));
         lines.Add(Line(done || worn.Any(c => Necklaces.Contains(c.name)), GameData.Text("Primitive_Necklace")));
         string nothingElse = GameData.Text("Primitive_NothingElse");
-        if (!done && extras.Count > 0) nothingElse += $" ({string.Join(", ", extras.Select(c => ((string)c.CardName).Trim()).Distinct())})";
+        if (!done && extras.Count > 0) nothingElse += $" ({GameData.Text("Primitive_DoesNotFit")}: {string.Join(", ", extras.Select(c => ((string)c.CardName).Trim()).Distinct())})";
         lines.Add(Line(done || extras.Count == 0, nothingElse));
         return string.Join("\n", lines);
     }
