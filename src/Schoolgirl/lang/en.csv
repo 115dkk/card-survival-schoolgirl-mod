@@ -46,13 +46,20 @@ ObjS2_ClayBowl_ObjectiveDescription,Make a clay bowl
 ObjS2_ClayBowl_Content,My art teacher would take points off. Out here, full marks if it does not leak.
 ObjS2_KillMacaque_ObjectiveDescription,Kill a macaque
 ObjS2_KillMacaque_Content,I killed my stalker! It still feels gross, though.
+journalSchoolgirl2_EatAndLive_PageTitle,Eat and Live
+ObjS2_CookingPot_ObjectiveDescription,Make a cooking pot
+ObjS2_CookingPot_Content,I cannot live on grilled food three times a day. I need soup.
+ObjS2_FindRice_ObjectiveDescription,Find a rice plant
+ObjS2_FindRice_Content,I never thought I would find actual rice on a desert island...
+ObjS2_EatDish_ObjectiveDescription,Eat any cooked dish
+ObjS2_EatDish_Content,Apart from instant noodles this is the first thing I have ever cooked.
 journalSchoolgirl2_PageTitle,Hold On
+ObjS2_RicePaddy_ObjectiveDescription,Make a rice paddy
+ObjS2_RicePaddy_Content,For the homely scenery and the taste.
 ObjS2_Hut_ObjectiveDescription,Build a hut
 ObjS2_Hut_Content,I miss living under a roof.
 ObjS2_Cistern_ObjectiveDescription,Build a cistern
 ObjS2_Cistern_Content,I nearly died of thirst on day one. I never want to go through that again.
-ObjS2_CookingPot_ObjectiveDescription,Make a cooking pot
-ObjS2_CookingPot_Content,I cannot live on grilled food three times a day. I need soup.
 journalSchoolgirl3_Liberation_PageTitle,A Schoolgirl Set Free
 journalSchoolgirl3_Liberation_Content,No school, no cram school, no nagging. If I am stuck here, I will do whatever I want.
 ObjS4_Den_ObjectiveDescription,See the end of the macaque den
