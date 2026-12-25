@@ -421,7 +421,7 @@ def gym():
 
 
 HANDS = ((190, 180), (492, 180))    # hang 장면에서 두 손이 있는 곳
-HEM = .592                          # uniform 장면에서 조끼 밑단의 높이
+HEM = .592                          # uniform 장면에서 셔츠 밑단의 높이
 
 if __name__ == "__main__":
     renders = pathlib.Path(sys.argv[1])

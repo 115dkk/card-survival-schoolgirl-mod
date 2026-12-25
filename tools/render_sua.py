@@ -3,6 +3,7 @@
     python tools/render_sua.py <sua 저장소 경로> <출력 폴더> [장면 이름 ...]
 
 뷰어 파일은 고치지 않는다. 브라우저에 보낼 때만 바닥을 빼고 배경색을 바꾼다.
+교복의 니트 조끼는 summer_uniform.py가 만든 텍스처로 바꿔 반소매 셔츠로 보이게 한다.
 검은 배경과 흰 배경으로 한 번씩 찍어 두 그림의 차이로 투명도를 구한다.
 """
 import functools
@@ -16,6 +17,8 @@ import threading
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
+
+import summer_uniform
 
 HERE = pathlib.Path(__file__).parent
 
@@ -56,6 +59,8 @@ def main():
         page.on("pageerror", lambda e: print("page error:", e))
         page.route("**/app.js", lambda r: r.fulfill(body=app, content_type="text/javascript"))
         page.route("https://fonts.g*/**", lambda r: r.fulfill(body="", content_type="text/css"))
+        shirt = summer_uniform.textures(sua)
+        page.route("**/tex/T_Cloth_*.jpg", lambda r: r.fulfill(body=shirt[r.request.url.split("/")[-1]], content_type="image/jpeg"))
         page.add_init_script("window.__bg = 1")
         page.goto(f"http://127.0.0.1:{server.server_port}/index.html?shot=1&n=1")
         page.wait_for_function("window.__ready || window.__err", timeout=180000)

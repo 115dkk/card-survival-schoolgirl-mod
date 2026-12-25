@@ -3,7 +3,7 @@ Schoolgirl_CharacterDescription,'배틀그라운드 현실판' 참가자를 모�
 Pk_2_Schoolgirl_PerkName,여고생
 Pk_2_Schoolgirl_PerkDescription,교복을 입고, 체육복과 물을 채운 텀블러가 든 배낭을 메고 시작합니다. 주머니에는 콜라가 한 병 있습니다.
 Pk_5_RiceCulture_PerkName,쌀밥 문화권
-Pk_5_RiceCulture_PerkDescription,쌀을 잘 찾아냅니다.
+Pk_5_RiceCulture_PerkDescription,벼가 뭔지 압니다.
 Event_SchoolgirlIntro1_CardName,낙하산
 Event_SchoolgirlIntro1_CardDescription,낙하산에 매달린 채 눈을 떴다.\n\n분명 100명이 참가한다고 했다. 물론 내 근처에 적이 있다면 무서웠겠지만, 그래도 이렇게 적막할 리가 없는데.
 Event_SchoolgirlIntro1_ActionName,그럼 내가 1등인가?
@@ -17,7 +17,7 @@ Event_SchoolgirlIntro4_CardName,긴꼬리원숭이 동굴
 Event_SchoolgirlIntro4_CardDescription,동굴에서 기분 나쁜 시선이 느껴져...
 Event_SchoolgirlIntro4_ActionName,빨리 대비를 하지 않으면.
 SchoolUniformTop_CardName,교복 상의
-SchoolUniformTop_CardDescription,셔츠에 니트 조끼까지 겹쳐 입었지만 얇아서 생각보다 덥지 않다. 그래도 팔을 들 때마다 걸린다. 섬에서 입으라고 만든 옷은 아니다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
+SchoolUniformTop_CardDescription,반소매 셔츠에 넥타이를 맨 하복. 얇아서 덥지는 않지만 팔을 들 때마다 어깨가 걸린다. 섬에서 입으라고 만든 옷은 아니다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
 SchoolUniformSkirt_CardName,교복 치마
 SchoolUniformSkirt_CardDescription,수풀을 헤치고 다니기에는 불편하기 짝이 없다. 햇빛도 벌레도 막아주지 못한다. 바람이 통해 시원하기는 하다.\n\n<b>효과를 얻으려면 장비 슬롯에 장착해야 한다.</b>
 GymJacket_CardName,체육복 상의
