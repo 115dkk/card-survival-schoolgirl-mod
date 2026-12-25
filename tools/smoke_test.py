@@ -22,7 +22,7 @@ def main():
     copy = pathlib.Path(sys.argv[1])
     alone = "--only-this-mod" in sys.argv
     if not (copy / DATA).exists():
-        shutil.copytree(GAME, copy, ignore=shutil.ignore_patterns("*.zip", "plugins", "dumps", "LogOutput.log"))
+        shutil.copytree(GAME, copy, ignore=shutil.ignore_patterns("*.zip", "plugins", "dumps", "cache", "LogOutput.log"))
     settings = copy / DATA / "globalgamemanagers"
     raw = (GAME / DATA / "globalgamemanagers").read_bytes()
     if len(NAME) != len(TEST) or raw.count(NAME) != 1:

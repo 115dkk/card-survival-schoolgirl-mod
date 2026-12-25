@@ -127,6 +127,8 @@ public class SmokeTest : BaseUnityPlugin
         yield return new WaitForSecondsRealtime(3f);
         Dump("start");
         Check(Has("MacaqueDenEntrance"), "den is on the board");
+        var filth = GM.AllStats.First(s => s.StatModel.name == "Filth").CurrentBaseValue;
+        Check(filth >= 0f && filth <= 5f, "starts clean, filth " + filth);
         Check(Has("ParachuteDeployed"), "parachute is on the board");
         Check(GM.CurrentEnvironment.name == "Env_JungleHighlands", "starts in the highlands");
         yield return Shot("board");

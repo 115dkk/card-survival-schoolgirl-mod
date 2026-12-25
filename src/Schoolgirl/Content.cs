@@ -153,6 +153,8 @@ internal static class Content
         perk.PerkIcon = top.CardImage;
         perk.DifficultyRating = -500;
         perk.AddedCards = new[] { bottle };
+        // 원작은 표류자를 기준으로 불결함을 350에서 시작하고 낙하산 특성이 225를 뺀다. 여고생은 방금 비행기에서 내렸으므로 0에서 시작한다. 0 아래로는 내려가지 않는다.
+        perk.StartingStatModifiers = new[] { Value("Filth", -Stat("Filth").BaseValue) };
         perk.EquippedCards = new[] { backpack, top, Card(TShirt), skirt, Card(Underwear), Card(Socks), Card(Sneakers) };
         return perk;
     }
