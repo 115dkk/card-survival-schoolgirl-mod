@@ -142,6 +142,11 @@ public class SmokeTest : BaseUnityPlugin
 
         var bottle = GM.AllCards.First(c => c.CardModel && c.CardModel.name == "ColaBottle");
         Check(bottle.ContainedLiquid && bottle.ContainedLiquid.CardModel.name == "LQ_Cola", "bottle holds cola");
+        Check(bottle.CurrentSlotInfo.SlotType == SlotsTypes.Item && !bottle.CurrentContainer, "cola is in the hand, " + bottle.CurrentSlotInfo.SlotType);
+        var tumbler = Find("Tumbler");
+        Check(tumbler.ContainedLiquid && tumbler.ContainedLiquid.CardModel.name == "LQ_Water" && tumbler.ContainedLiquid.CurrentLiquidQuantity == 450f, "tumbler is full of water");
+        Check(tumbler.CurrentContainer == bag, "tumbler is in the backpack");
+        Check(bag.InventoryWeight(true) <= bag.MaxWeightCapacity, $"backpack holds {bag.InventoryWeight(true)}/{bag.MaxWeightCapacity}");
         var drink = bottle.ContainedLiquidModel.DismantleActions[0];
         yield return GameManager.PerformActionAsEnumerator(drink, bottle.ContainedLiquid, false);
         yield return new WaitForSecondsRealtime(2f);
