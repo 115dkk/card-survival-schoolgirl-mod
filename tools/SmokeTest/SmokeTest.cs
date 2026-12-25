@@ -99,18 +99,23 @@ public class SmokeTest : BaseUnityPlugin
         var mode = Resources.FindObjectsOfTypeAll<Gamemode>().First(m => m.name == "CharacterList");
         var girl = mode.PlayableCharacters.Last();
         Check(girl.name == "Schoolgirl", "character is listed");
-        Check(girl.CharacterScore == 1750, "score 1750, got " + girl.CharacterScore);
+        Check(girl.CharacterScore == 1500, "score 1500, got " + girl.CharacterScore);
         Call(menu, "SelectCharacter", mode.PlayableCharacters.Length - 1);
         Call(menu, "ScrollToCharacter", mode.PlayableCharacters.Length - 1);
         yield return Shot("character");
 
         // 특성 구매. 사용자 지정 캐릭터 화면은 목록만 확인하고 해를 넣어 산다.
-        var perk = girl.CharacterPerks.Last();
+        var perk = girl.CharacterPerks.First(p => p.name == "Pk_2_Schoolgirl");
+        var rice = girl.CharacterPerks.First(p => p.name == "Pk_5_RiceCulture");
         var all = Get<System.Collections.Generic.List<CharacterPerk>>(menu, "AllCharacterPerks");
-        Check(all.Contains(perk), "perk is in the shop");
         GameLoad.Instance.SaveData.Suns = 100;
-        Call(menu, "BuyPerk", all.IndexOf(perk));
-        Check(GameLoad.Instance.SaveData.UnlockedPerks.Any(p => p.StartsWith(perk.UniqueID)), "perk can be bought");
+        foreach (var p in new[] { perk, rice })
+        {
+            Check(all.Contains(p), p.name + " is in the shop");
+            Call(menu, "BuyPerk", all.IndexOf(p));
+            Check(GameLoad.Instance.SaveData.UnlockedPerks.Any(u => u.StartsWith(p.UniqueID)), p.name + " can be bought");
+        }
+        Check((string)rice.PerkName == "쌀밥 문화권" || (string)rice.PerkName == "Rice Culture", "rice perk is named " + (string)rice.PerkName);
         Logger.LogInfo("SMOKE suns left " + GameLoad.Instance.SaveData.Suns);
 
         menu.HideEasyPackagePopup();
@@ -132,12 +137,13 @@ public class SmokeTest : BaseUnityPlugin
         Check(filth >= 0f && filth <= 5f, "starts clean, filth " + filth);
         var water = GM.AllStats.First(s => s.StatModel.name == "Hydration").CurrentBaseValue;
         Check(water >= 235f && water <= 240f, "starts well hydrated, " + water);
-        var heat = girl.CharacterPerks.Last().EquippedCards.Where(c => c.PassiveStatEffects != null).SelectMany(c => c.PassiveStatEffects)
+        var heat = perk.EquippedCards.Where(c => c.PassiveStatEffects != null).SelectMany(c => c.PassiveStatEffects)
             .Where(e => e.Stat && e.Stat.name == "TemperaturePerceived").Sum(e => e.ValueModifier.x);
         Check(heat == 3.25f, "starting clothes warm by 3.25, got " + heat);
         Check(Has("ParachuteDeployed"), "parachute is on the board");
         Check(GM.CurrentEnvironment.name == "Env_JungleHighlands", "starts in the highlands");
         yield return Shot("board");
+        Rice(girl, rice);
 
         var bag = GM.AllCards.First(c => c.CardModel && c.CardModel.name == "SchoolBackpack");
         MBSingleton<GraphicsManager>.Instance.InspectCard(bag, false);
@@ -174,6 +180,7 @@ public class SmokeTest : BaseUnityPlugin
         Dump("loaded");
         Check(GameManager.CurrentPlayerCharacter == girl, "character survives a reload");
         Check(objectives.All(o => o.Complete), "journal survives a reload, missing: " + Missing());
+        Rice(girl, rice);
         Check(Has("LeafSKirt") && Has("ShirtCloth") && GM.CurrentEnvironment.name == "Env_MacaqueDen", "cards survive a reload");
         yield return Shot("loaded");
 
@@ -183,6 +190,31 @@ public class SmokeTest : BaseUnityPlugin
         objectives = GM.AllObjectives.Where(o => o.name.StartsWith("ObjS")).ToArray();
         Expect("ObjS2_Parachute");
         Check(objectives.All(o => o.Complete), "journal survives an old save, missing: " + Missing());
+    }
+
+    /// <summary>비밀의 계곡에서 벼와 레몬그라스가 나올 가중치. 특성은 벼에서만, 이 특성이 있을 때만 근시 보정을 빼야 한다.</summary>
+    private void Rice(PlayerCharacter girl, CharacterPerk perk)
+    {
+        var names = new[] { "Skill_Herbology", "Myopia", "Rice_ValleyPop", "LemonGrass_HighlandsPop" };
+        var before = names.Select(n => GM.AllStats.First(s => s.StatModel.name == n).CurrentBaseValue).ToArray();
+        int Weight(string drop) => GM.GetCollectionDropsReport(Card("SecretValley").DismantleActions[0], null, true).DropsInfo.First(d => d.CollectionName == drop).FinalWeight;
+        void Expect(float herbology, float myopia, int rice, int lemon, string what)
+        {
+            SetStat("Skill_Herbology", herbology);
+            SetStat("Myopia", myopia);
+            var got = (Weight("Rice"), Weight("Lemon Grass"));
+            Check(got == (rice, lemon), $"{what}: rice {got.Item1}/{rice}, lemongrass {got.Item2}/{lemon}");
+        }
+        SetStat("Rice_ValleyPop", 10000f);
+        SetStat("LemonGrass_HighlandsPop", 20000f);
+        Expect(0f, 0f, 100, 100, "with the perk");
+        Expect(5.3f, 0f, 114, 114, "with the perk, herbology 5.3");
+        Expect(5.3f, 3f, 114, 14, "with the perk, shortsighted");
+        girl.CharacterPerks.Remove(perk);
+        Expect(0f, 0f, 0, 100, "without the perk");
+        Expect(5.3f, 0f, 14, 114, "without the perk, herbology 5.3");
+        girl.CharacterPerks.Add(perk);
+        for (var i = 0; i < names.Length; i++) SetStat(names[i], before[i]);
     }
 
     /// <summary>저장한 뒤 0.2.7에서 추가한 수치와 과제를 저장 데이터에서 지우고 불러온다.</summary>

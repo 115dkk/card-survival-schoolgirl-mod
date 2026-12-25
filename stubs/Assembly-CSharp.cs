@@ -54,6 +54,7 @@ public class GameLoad : MonoBehaviour
 
 public class GameManager : MBSingleton<GameManager>
 {
+    public static PlayerCharacter CurrentPlayerCharacter;
     public Dictionary<GameStat, InGameStat> StatsDict;
     public bool IsCatchingUp { get; private set; }
     public GameSaveData CurrentSaveData => null;
@@ -172,6 +173,14 @@ public class CardsDropCollection
 {
     public string CollectionName;
     public int CollectionWeight;
+    public bool ContainsCard(CardData _Card, bool _CountEmptyDrops) => false;
+    public void GetStatWeightMods(CardData _CardObject, List<StatDropWeightModReport> _Reports, bool _ClearList = true) { }
+}
+
+public struct StatDropWeightModReport
+{
+    public GameStat Stat;
+    public int BonusWeight;
 }
 
 public struct LiquidDrop
