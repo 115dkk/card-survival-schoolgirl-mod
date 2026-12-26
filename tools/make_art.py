@@ -304,18 +304,20 @@ def cola():
     """허리가 잘록하고 세로 홈이 난 페트병. 상표 그림은 넣지 않는다."""
     cx = 341
     y, r = body_of_revolution(COLA)
-    for name, liquid in (("ColaBottleFull", True), ("ColaBottle", False)):
+    for name, liquid, foam_color, edge in (("ColaBottleFull", (74, 30, 16, 246), (168, 112, 70, 255), (62, 26, 18)),
+                                         ("ColaBottleWater", (58, 142, 196, 214), (190, 230, 246, 255), (30, 72, 104)),
+                                         ("ColaBottle", None, None, (58, 84, 92))):
         im = Image.new("RGBA", (W, H))
         glass, u, ins = solid(y, r, cx, (176, 206, 212, 176))
         im.alpha_composite(glass)
         if liquid:
             ly = np.clip(y, 446, None)
             lr = np.where(y >= 446, np.maximum(r - 5, 0), 0)
-            lq, _, _ = solid(ly, lr, cx, (74, 30, 16, 246))
+            lq, _, _ = solid(ly, lr, cx, liquid)
             im.alpha_composite(lq)
             foam = Image.new("RGBA", (W, H))
             d = ImageDraw.Draw(foam)
-            d.ellipse([cx - 39, 438, cx + 39, 456], fill=(168, 112, 70, 255))
+            d.ellipse([cx - 39, 438, cx + 39, 456], fill=foam_color)
             im.alpha_composite(foam.filter(ImageFilter.GaussianBlur(1.5)))
         # 세로 홈: 병 둘레를 따라 같은 간격이므로 가장자리로 갈수록 촘촘하다.
         yy = np.mgrid[0:H, 0:W][0].astype(float)
@@ -345,7 +347,7 @@ def cola():
         im.alpha_composite(cap)
         im.alpha_composite(glow(u, ins, 452, 940, -.55, .10, 205))
         im.alpha_composite(glow(u, ins, 470, 930, .62, .06, 110))
-        im = outline(painterly(im, 12, .07), (62, 26, 18) if liquid else (58, 84, 92), 5)
+        im = outline(painterly(im, 12, .07), edge, 5)
         save(ground(im, -6, 14), name)
 
 
