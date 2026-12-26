@@ -300,10 +300,14 @@ public class SmokeTest : BaseUnityPlugin
         Expect("ObjS2_RicePaddy");
 
         // 살아남기와 하우징
-        foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "ClayBowl", "CookingPot", "StoveExtinguished", "LoomEmpty", "ChairPlaced" })
+        foreach (var card in new[] { "LeafBed", "SpearRustic", "MacaqueCarcass", "ShedEntrance", "WaterReservoir", "ClayBowl", "CookingPot", "StoveExtinguished", "Sack", "Basket", "BasketPlaced", "ChairPlaced" })
             yield return Give(card);
         yield return Wait(1);
-        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_ClayBowl", "ObjS2_CookingPot", "ObjS5_Stove", "ObjS5_Loom" }) Expect(o);
+        foreach (var o in new[] { "ObjS1_LeafBed", "ObjS1_Spear", "ObjS2_KillMacaque", "ObjS2_Hut", "ObjS2_ClayBowl", "ObjS2_CookingPot", "ObjS5_Stove" }) Expect(o);
+        Expect("ObjS5_Chest", false);      // 포대와 바구니로는 안 된다
+        yield return Give("ChestPlaced");
+        yield return Wait(1);
+        Expect("ObjS5_Chest");
         Expect("ObjS2_Cistern", false);      // 물이 증발하는 집수지로는 안 된다
         yield return Give("Cistern");
         yield return Wait(1);

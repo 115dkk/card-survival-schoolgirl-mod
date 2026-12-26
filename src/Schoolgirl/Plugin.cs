@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace Schoolgirl;
 
-[BepInPlugin("115dkk.Schoolgirl", "Schoolgirl", "0.3.2")]
+[BepInPlugin("115dkk.Schoolgirl", "Schoolgirl", "0.3.3")]
 public class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log;
