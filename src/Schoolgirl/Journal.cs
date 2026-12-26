@@ -28,8 +28,8 @@ internal static class Journal
     private const string CookingPot = "5d5ebb1bb10a9904fa2dfd8d58f21048";
     private const string StoveOff = "63badea3ab5d34c4792e9d9b1f35563d";
     private const string StoveOn = "f124e68738466c44b99b660ff303e7c1";
-    private const string LoomEmpty = "2131b26df4baba144b3fcd047dae976b";
-    private const string Loom = "dba44fba7e38acd41bee325d28cd455e";
+    private const string ChestPlaced = "518988b4e21511f4e953d652f87517bd";
+    private const string ChestCarried = "2daa7f9ceb2e7534a943e22c3cc6b027";
     private const string ChairPlaced = "3a9ca5994f8fbd943a522670218663e3";
     private const string Table = "c62a04a89aef404429313fb52b95dbcf";
     private const string BedRustic = "1010f586b0571af4bac35f48ed42e05f";
@@ -63,7 +63,7 @@ internal static class Journal
         ["ObjS4_Housing"] = "a15f0de2c7b94e63b08d4f7a9c216e08",
         ["ObjS4_Deviation"] = "a15f0de2c7b94e63b08d4f7a9c216e09",
         ["ObjS5_Stove"] = "a15f0de2c7b94e63b08d4f7a9c216e0a",
-        ["ObjS5_Loom"] = "a15f0de2c7b94e63b08d4f7a9c216e0b",
+        // 0b로 끝나는 값은 0.3.2까지 있던 베틀 과제의 것이다. 이전 세이브에 남아 있으므로 다시 쓰지 않는다.
         ["ObjS5_Furniture"] = "a15f0de2c7b94e63b08d4f7a9c216e0c",
         ["ObjS5_Door"] = "a15f0de2c7b94e63b08d4f7a9c216e0d",
         ["ObjS6_Alcohol"] = "a15f0de2c7b94e63b08d4f7a9c216e0e",
@@ -77,7 +77,8 @@ internal static class Journal
         ["ObjS2_CookingPot"] = "a15f0de2c7b94e63b08d4f7a9c216e16",
         ["ObjS2_FindRice"] = "a15f0de2c7b94e63b08d4f7a9c216e17",
         ["ObjS2_EatDish"] = "a15f0de2c7b94e63b08d4f7a9c216e18",
-        ["ObjS2_RicePaddy"] = "a15f0de2c7b94e63b08d4f7a9c216e19"
+        ["ObjS2_RicePaddy"] = "a15f0de2c7b94e63b08d4f7a9c216e19",
+        ["ObjS5_Chest"] = "a15f0de2c7b94e63b08d4f7a9c216e1a"
     };
 
     private static List<UniqueIDScriptable> created;
@@ -113,7 +114,7 @@ internal static class Journal
 
         // 하우징
         var stove = Cards("ObjS5_Stove", AnyOf(StoveOff, StoveOn));
-        var loom = Cards("ObjS5_Loom", AnyOf(LoomEmpty, Loom));
+        var chest = Cards("ObjS5_Chest", AnyOf(ChestPlaced, ChestCarried));      // 포대와 바구니는 치지 않는다
         var furniture = Cards("ObjS5_Furniture", AnyOf(ChairPlaced).Concat(AnyOf(Table)));
         var realBed = Cards("ObjS5_Bed", AnyOf(BedRustic, BedWooden));      // 나뭇잎 침대와 해먹은 치지 않는다
         var door = Cards("ObjS5_Door", AnyOf(Door));
@@ -128,7 +129,7 @@ internal static class Journal
 
         // 여고생의 해방
         var den = Cards("ObjS4_Den", AnyOf(EnvMacaqueDen));
-        var housing = Nested("ObjS4_Housing", stove, loom, furniture, realBed, door);
+        var housing = Nested("ObjS4_Housing", stove, chest, furniture, realBed, door);
         var deviation = Nested("ObjS4_Deviation", alcohol, uniform, binge, primitive);
         var liberation = Nested("ObjS7_Liberation", den, housing, deviation);
 
@@ -153,7 +154,7 @@ internal static class Journal
         Entries(settleIn, (parachute, Parachute.Model.CardImage), (bowl, Card(ClayBowl).CardImage), (macaque, carcass.CardImage));
         Entries(eatAndLive, (pot, Card(CookingPot).CardImage), (rice, Card(RicePlant).CardImage), (dish, CardNamed("EggFriedRice").CardImage));
         Entries(p2, (paddy, Card(RicePaddy).CardImage), (hut, Card(ShedEntrance).CardImage), (cistern, Card(Cistern).CardImage));
-        Entries(housingPage, (stove, Card(StoveOn).CardImage), (loom, Card(LoomEmpty).CardImage), (furniture, Card(Table).CardImage), (realBed, Card(BedWooden).CardImage), (door, Card(Door).CardImage));
+        Entries(housingPage, (stove, Card(StoveOn).CardImage), (chest, Card(ChestPlaced).CardImage), (furniture, Card(Table).CardImage), (realBed, Card(BedWooden).CardImage), (door, Card(Door).CardImage));
         Entries(deviationPage, (alcohol, CardNamed("Waterskin").CardImage), (uniform, skirt.CardImage), (binge, CardNamed("ChickenSandwich").CardImage), (primitive, CardNamed("LeafSKirt").CardImage));
 
         twoPart.Clear();
