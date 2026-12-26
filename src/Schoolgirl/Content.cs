@@ -137,6 +137,7 @@ internal static class Content
         {
             new LiquidVisuals { LiquidCards = new List<CardData> { cola }, LiquidImage = LoadSprite("ColaBottleFull", cardImage) }
         };
+        bottle.DefaultLiquidImage = LoadSprite("ColaBottleWater", cardImage);        // 콜라가 아닌 액체는 모두 이 그림이다
         bottle.DefaultLiquidContained = new LiquidDrop { LiquidCard = cola, Quantity = new Vector2(300f, 300f) };
         var tumbler = Bottle(TumblerId, "Tumbler");
         tumbler.MaxLiquidCapacity = 450f;

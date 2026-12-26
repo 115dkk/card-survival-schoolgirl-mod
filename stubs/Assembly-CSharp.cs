@@ -141,6 +141,7 @@ public class CardData : UniqueIDScriptable
     public RemotePassiveEffect[] RemotePassiveEffects;
     public float MaxLiquidCapacity;
     public LiquidDrop DefaultLiquidContained;
+    public Sprite DefaultLiquidImage;
     public LiquidVisuals[] LiquidImages;
     public CardData[] InventorySlots;
     public List<CardOnBoardSubObjective> CardsOnBoard;

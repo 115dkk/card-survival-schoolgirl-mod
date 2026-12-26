@@ -161,14 +161,19 @@ public class SmokeTest : BaseUnityPlugin
         Check(tumbler.ContainedLiquid && tumbler.ContainedLiquid.CardModel.name == "LQ_Water" && tumbler.ContainedLiquid.CurrentLiquidQuantity == 450f, "tumbler is full of water");
         Check(tumbler.CurrentContainer == bag, "tumbler is in the backpack");
         Check(bag.InventoryWeight(true) <= bag.MaxWeightCapacity, $"backpack holds {bag.InventoryWeight(true)}/{bag.MaxWeightCapacity}");
+        ShowsLiquid(bottle, "LQ_Cola", bottle.CardModel.LiquidImages[0].LiquidImage, "cola");
+        var pictures = new[] { bottle.CardModel.CardImage, bottle.CardModel.DefaultLiquidImage, bottle.CardModel.LiquidImages[0].LiquidImage };
+        Check(pictures.All(p => p) && pictures.Distinct().Count() == 3, "bottle has three pictures");
         var drink = bottle.ContainedLiquidModel.DismantleActions[0];
         yield return GameManager.PerformActionAsEnumerator(drink, bottle.ContainedLiquid, false);
         yield return new WaitForSecondsRealtime(2f);
         Dump("after cola");
-        Check(!bottle.ContainedLiquid, "bottle is empty after drinking");
+        ShowsLiquid(bottle, null, bottle.CardModel.CardImage, "empty bottle");
+        yield return FillBottle(bottle, tumbler);
         // 0.2.6에서 넘어온 저장 파일. 낙하산이 남아 있으면 과제도 남아 있어야 한다.
         yield return LoadOldSave();
         Check(Has("ParachuteDeployed") && Time("SchoolgirlParachuteGone") == 0, "old save with a parachute keeps the task open");
+        ShowsLiquid(Find("ColaBottle"), "LQ_Water", Card("ColaBottle").DefaultLiquidImage, "water after a reload");
         yield return Journal();
 
         Check(GameLoad.Instance.SaveGame(0, false), "saves");
@@ -517,6 +522,25 @@ public class SmokeTest : BaseUnityPlugin
         GameManager.GiveCard(Card(name), complete);
         yield return new WaitForSecondsRealtime(.4f);
         Check(Has(name), "gave " + name);
+    }
+
+    /// <summary>텀블러의 물을 카드를 끌어다 놓을 때와 같은 행동으로 콜라 병에 옮긴다.</summary>
+    private IEnumerator FillBottle(InGameCardBase bottle, InGameCardBase tumbler)
+    {
+        yield return Shot("bottle_empty");
+        var pour = CardData.GenerateLiquidTransferAction(bottle, tumbler, out var reversed);
+        Check(!reversed, "water goes into the bottle");
+        GameManager.PerformCardOnCardAction(pour, tumbler, bottle);
+        yield return new WaitForSecondsRealtime(2f);
+        ShowsLiquid(bottle, "LQ_Water", bottle.CardModel.DefaultLiquidImage, "water");
+        yield return Shot("bottle_water");
+    }
+
+    private void ShowsLiquid(InGameCardBase bottle, string liquid, Sprite picture, string what)
+    {
+        var holds = bottle.ContainedLiquid ? bottle.ContainedLiquidModel.name : null;
+        var shown = bottle.CardVisuals ? Get<UnityEngine.UI.Image>(bottle.CardVisuals, "CardImage").overrideSprite : null;
+        Check(holds == liquid && bottle.CurrentImage == picture && shown == picture, $"bottle shows {what}, holds {holds}, visuals {(bool)bottle.CardVisuals}");
     }
 
     private IEnumerator Equip(string name)
